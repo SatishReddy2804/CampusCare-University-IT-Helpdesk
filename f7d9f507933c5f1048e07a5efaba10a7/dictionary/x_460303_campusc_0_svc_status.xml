@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="8111c8958809454585e17a54c8ef955a" label="Campus Service Status" name="x_460303_campusc_0_svc_status" type="collection">
+        <element default="0" label="Active Incident Count" name="incident_count" type="integer"/>
+        <element default="javascript:global.getNextObjNumberPadded();" label="Number" name="number" type="string"/>
+        <element default="0" label="Display Order" name="order" type="integer"/>
+        <element default="operational" label="Status" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Outage" sequence="3" value="outage"/>
+                <element inactive_on_update="false" label="Operational" sequence="1" value="operational"/>
+                <element inactive_on_update="false" label="Degraded" sequence="2" value="degraded"/>
+            </choice>
+        </element>
+        <element label="Icon" max_length="50" name="icon" type="string"/>
+        <element display="true" label="Service Name" mandatory="true" max_length="100" name="name" type="string"/>
+        <element label="Last Updated" name="last_updated" type="glide_date_time"/>
+        <element label="Description" max_length="500" name="description" type="string"/>
+        <element label="Configuration Item" name="cmdb_ci" reference="cmdb_ci" type="reference"/>
+        <index name="index">
+            <element name="cmdb_ci"/>
+        </index>
+    </element>
+</database>

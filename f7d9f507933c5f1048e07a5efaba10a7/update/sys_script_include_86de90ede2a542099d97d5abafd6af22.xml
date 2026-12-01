@@ -1,0 +1,649 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_460303_campusc_0.CampusCareAjax</api_name>
+        <caller_access/>
+        <client_callable>true</client_callable>
+        <description>GlideAjax processor for CampusCare UI - provides data for dashboards, status boards, and ticket management</description>
+        <mobile_callable>false</mobile_callable>
+        <name>CampusCareAjax</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var CampusCareAjax = Class.create();
+CampusCareAjax.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
+
+    // Get campus service status for CampusPulse
+    getServiceStatus: function() {
+        var services = [];
+        var gr = new GlideRecord('x_460303_campusc_0_svc_status');
+        gr.orderBy('order');
+        gr.query();
+        while (gr.next()) {
+            services.push({
+                sys_id: gr.getUniqueValue(),
+                name: gr.getValue('name'),
+                status: gr.getValue('status'),
+                description: gr.getValue('description'),
+                icon: gr.getValue('icon'),
+                incident_count: parseInt(gr.getValue('incident_count')) || 0,
+                last_updated: gr.getValue('last_updated'),
+                number: gr.getValue('number')
+            });
+        }
+        return JSON.stringify(services);
+    },
+
+    // Get dashboard metrics for the current user
+    getDashboardMetrics: function() {
+        var userId = gs.getUserID();
+        var role = this.getParameter('sysparm_role') || 'student';
+        
+        var metrics = {};
+        
+        if (role === 'student') {
+            // Student metrics - their own incidents
+            metrics.total = this._countRecords('incident', 'caller_id=' + userId);
+            metrics.open = this._countRecords('incident', 'caller_id=' + userId + '^stateIN1,2,3');
+            metrics.inProgress = this._countRecords('incident', 'caller_id=' + userId + '^state=2');
+            metrics.resolved = this._countRecords('incident', 'caller_id=' + userId + '^stateIN6');
+            metrics.pending = this._countRecords('incident', 'caller_id=' + userId + '^state=4');
+        } else if (role === 'agent') {
+            // Agent metrics
+            metrics.assigned = this._countRecords('incident', 'assigned_to=' + userId + '^stateNOT IN6,7,8');
+            metrics.unassigned = this._countRecords('incident', 'assigned_toISEMPTY^stateNOT IN6,7,8');
+            metrics.highPriority = this._countRecords('incident', 'assigned_to=' + userId + '^priorityIN1,2^stateNOT IN6,7,8');
+            metrics.resolvedToday = this._countRecords('incident', 'assigned_to=' + userId + '^state=6^resolved_atONToday@javascript:gs.beginningOfToday()@javascript:gs.endOfToday()');
+            metrics.slaAtRisk = this._countRecords('incident', 'assigned_to=' + userId + '^x_460303_campusc_0_risk_levelINhigh,critical^stateNOT IN6,7,8');
+        } else if (role === 'manager') {
+            // Manager/admin metrics
+            metrics.totalOpen = this._countRecords('incident', 'stateNOT IN6,7,8');
+            metrics.totalResolved = this._countRecords('incident', 'state=6');
+            metrics.totalClosed = this._countRecords('incident', 'state=7');
+            metrics.p1Open = this._countRecords('incident', 'priority=1^stateNOT IN6,7,8');
+            metrics.p2Open = this._countRecords('incident', 'priority=2^stateNOT IN6,7,8');
+            metrics.slaHighRisk = this._countRecords('incident', 'x_460303_campusc_0_risk_levelINhigh,critical^stateNOT IN6,7,8');
+            metrics.unassigned = this._countRecords('incident', 'assigned_toISEMPTY^stateNOT IN6,7,8');
+            metrics.duplicateCount = this._countRecords('x_460303_campusc_0_dup_link', '');
+        }
+        
+        return JSON.stringify(metrics);
+    },
+
+    // Get recent incidents for a user
+    getRecentIncidents: function() {
+        var limit = parseInt(this.getParameter('sysparm_limit')) || 10;
+        var role = this.getParameter('sysparm_role') || 'student';
+        var incidents = [];
+
+        var gr = new GlideRecord('incident');
+        
+        if (role === 'student') {
+            gr.addQuery('caller_id', gs.getUserID());
+        } else if (role === 'agent') {
+            gr.addQuery('assigned_to', gs.getUserID());
+            gr.addQuery('state', 'NOT IN', '6,7,8');
+        } else {
+            gr.addQuery('state', 'NOT IN', '6,7,8');
+        }
+        
+        gr.orderByDesc('sys_created_on');
+        gr.setLimit(limit);
+        gr.query();
+
+        while (gr.next()) {
+            incidents.push({
+                sys_id: gr.getUniqueValue(),
+                number: gr.getValue('number'),
+                short_description: gr.getValue('short_description'),
+                state: gr.getValue('state'),
+                state_display: gr.getDisplayValue('state'),
+                priority: gr.getValue('priority'),
+                priority_display: gr.getDisplayValue('priority'),
+                category: gr.getValue('category'),
+                category_display: gr.getDisplayValue('category'),
+                assigned_to: gr.getDisplayValue('assigned_to'),
+                created: gr.getValue('sys_created_on'),
+                updated: gr.getValue('sys_updated_on'),
+                risk_level: gr.getValue('x_460303_campusc_0_risk_level') || '',
+                risk_score: gr.getValue('x_460303_campusc_0_risk_score') || '',
+                is_master: gr.getValue('x_460303_campusc_0_is_master') === 'true',
+                dup_count: parseInt(gr.getValue('x_460303_campusc_0_dup_count')) || 0
+            });
+        }
+
+        return JSON.stringify(incidents);
+    },
+
+    // Get incident categories distribution
+    getIncidentsByCategory: function() {
+        var categories = [];
+        var ga = new GlideAggregate('incident');
+        ga.addQuery('state', 'NOT IN', '7,8');
+        ga.addAggregate('COUNT');
+        ga.groupBy('category');
+        ga.query();
+        while (ga.next()) {
+            categories.push({
+                category: ga.getValue('category'),
+                display: ga.getDisplayValue('category'),
+                count: parseInt(ga.getAggregate('COUNT')) || 0
+            });
+        }
+        return JSON.stringify(categories);
+    },
+
+    // Get incident priority distribution
+    getIncidentsByPriority: function() {
+        var priorities = [];
+        var ga = new GlideAggregate('incident');
+        ga.addQuery('state', 'NOT IN', '6,7,8');
+        ga.addAggregate('COUNT');
+        ga.groupBy('priority');
+        ga.query();
+        while (ga.next()) {
+            priorities.push({
+                priority: ga.getValue('priority'),
+                display: ga.getDisplayValue('priority'),
+                count: parseInt(ga.getAggregate('COUNT')) || 0
+            });
+        }
+        return JSON.stringify(priorities);
+    },
+
+    // Get SLA risk distribution
+    getSLARiskDistribution: function() {
+        var risks = [];
+        var ga = new GlideAggregate('incident');
+        ga.addQuery('state', 'NOT IN', '6,7,8');
+        ga.addNotNullQuery('x_460303_campusc_0_risk_level');
+        ga.addAggregate('COUNT');
+        ga.groupBy('x_460303_campusc_0_risk_level');
+        ga.query();
+        while (ga.next()) {
+            risks.push({
+                level: ga.getValue('x_460303_campusc_0_risk_level'),
+                count: parseInt(ga.getAggregate('COUNT')) || 0
+            });
+        }
+        return JSON.stringify(risks);
+    },
+
+    // Get duplicate links for an incident
+    getDuplicateLinks: function() {
+        var incidentId = this.getParameter('sysparm_incident_id');
+        var links = [];
+        
+        // Find where this incident is a master
+        var gr = new GlideRecord('x_460303_campusc_0_dup_link');
+        gr.addQuery('master_incident', incidentId);
+        gr.query();
+        while (gr.next()) {
+            var dupInc = new GlideRecord('incident');
+            if (dupInc.get(gr.getValue('duplicate_incident'))) {
+                links.push({
+                    type: 'duplicate',
+                    incident_number: dupInc.getValue('number'),
+                    incident_id: dupInc.getUniqueValue(),
+                    short_description: dupInc.getValue('short_description'),
+                    score: parseInt(gr.getValue('similarity_score')) || 0,
+                    match_details: gr.getValue('match_details')
+                });
+            }
+        }
+
+        // Find where this incident is a duplicate
+        gr = new GlideRecord('x_460303_campusc_0_dup_link');
+        gr.addQuery('duplicate_incident', incidentId);
+        gr.query();
+        while (gr.next()) {
+            var masterInc = new GlideRecord('incident');
+            if (masterInc.get(gr.getValue('master_incident'))) {
+                links.push({
+                    type: 'master',
+                    incident_number: masterInc.getValue('number'),
+                    incident_id: masterInc.getUniqueValue(),
+                    short_description: masterInc.getValue('short_description'),
+                    score: parseInt(gr.getValue('similarity_score')) || 0,
+                    match_details: gr.getValue('match_details')
+                });
+            }
+        }
+
+        return JSON.stringify(links);
+    },
+
+    // Search knowledge base articles
+    searchKnowledge: function() {
+        var query = this.getParameter('sysparm_query') || '';
+        var limit = parseInt(this.getParameter('sysparm_limit')) || 5;
+        var articles = [];
+
+        if (!query) return JSON.stringify(articles);
+
+        var gr = new GlideRecord('kb_knowledge');
+        gr.addQuery('workflow_state', 'published');
+        
+        // Search in title and text
+        var qc = gr.addQuery('short_description', 'CONTAINS', query);
+        qc.addOrCondition('text', 'CONTAINS', query);
+        
+        gr.orderByDesc('sys_view_count');
+        gr.setLimit(limit);
+        gr.query();
+
+        while (gr.next()) {
+            articles.push({
+                sys_id: gr.getUniqueValue(),
+                number: gr.getValue('number'),
+                title: gr.getValue('short_description'),
+                text_preview: gr.getValue('text') ? gr.getValue('text').substring(0, 200) : '',
+                category: gr.getDisplayValue('kb_category'),
+                views: parseInt(gr.getValue('sys_view_count')) || 0,
+                updated: gr.getValue('sys_updated_on')
+            });
+        }
+
+        return JSON.stringify(articles);
+    },
+
+    // Get agent workload data
+    getAgentWorkload: function() {
+        var agents = [];
+        var ga = new GlideAggregate('incident');
+        ga.addQuery('state', 'NOT IN', '6,7,8');
+        ga.addNotNullQuery('assigned_to');
+        ga.addAggregate('COUNT');
+        ga.groupBy('assigned_to');
+        ga.query();
+
+        while (ga.next()) {
+            var userId = ga.getValue('assigned_to');
+            var user = new GlideRecord('sys_user');
+            if (user.get(userId)) {
+                agents.push({
+                    user_id: userId,
+                    name: user.getValue('name'),
+                    email: user.getValue('email'),
+                    count: parseInt(ga.getAggregate('COUNT')) || 0
+                });
+            }
+        }
+
+        // Sort by count descending
+        agents.sort(function(a, b) { return b.count - a.count; });
+        return JSON.stringify(agents);
+    },
+
+    // Get current user info
+    getCurrentUser: function() {
+        var userId = gs.getUserID();
+        var user = new GlideRecord('sys_user');
+        if (user.get(userId)) {
+            return JSON.stringify({
+                sys_id: userId,
+                name: user.getValue('name'),
+                email: user.getValue('email'),
+                title: user.getValue('title'),
+                department: user.getDisplayValue('department'),
+                roles: gs.getSession().getRoles().toString()
+            });
+        }
+        return JSON.stringify({});
+    },
+
+    // Get feedback summary for an incident
+    getFeedbackSummary: function() {
+        var ga = new GlideAggregate('x_460303_campusc_0_feedback');
+        ga.addAggregate('AVG', 'rating');
+        ga.addAggregate('COUNT');
+        ga.query();
+        
+        var result = { averageRating: 0, totalFeedback: 0 };
+        if (ga.next()) {
+            result.averageRating = parseFloat(ga.getAggregate('AVG', 'rating')) || 0;
+            result.totalFeedback = parseInt(ga.getAggregate('COUNT')) || 0;
+        }
+        return JSON.stringify(result);
+    },
+
+    _countRecords: function(table, encodedQuery) {
+        var ga = new GlideAggregate(table);
+        if (encodedQuery) ga.addEncodedQuery(encodedQuery);
+        ga.addAggregate('COUNT');
+        ga.query();
+        if (ga.next()) return parseInt(ga.getAggregate('COUNT')) || 0;
+        return 0;
+    },
+
+    // Get service catalog items for CampusCare category
+    getCatalogItems: function() {
+        var items = [];
+        var gr = new GlideRecord('sc_cat_item');
+        gr.addQuery('active', true);
+        gr.addQuery('category.title', 'CampusCare IT Services');
+        gr.orderBy('order');
+        gr.query();
+        while (gr.next()) {
+            items.push({
+                sys_id: gr.getUniqueValue(),
+                name: gr.getValue('name'),
+                short_description: gr.getValue('short_description'),
+                order: parseInt(gr.getValue('order')) || 0,
+                category: gr.getDisplayValue('category')
+            });
+        }
+        return JSON.stringify(items);
+    },
+
+    // Submit a service catalog request
+    submitCatalogRequest: function() {
+        var itemId = this.getParameter('sysparm_item_id');
+        // Redirect to native catalog item
+        return JSON.stringify({ url: '/sp?id=sc_cat_item&sys_id=' + itemId });
+    },
+
+    // Get assistant suggestions based on issue category
+    getAssistantSuggestions: function() {
+        var category = this.getParameter('sysparm_category') || '';
+        var description = this.getParameter('sysparm_description') || '';
+        
+        var result = {
+            articles: [],
+            serviceStatus: null,
+            suggestedCategory: category
+        };
+        
+        // Search knowledge articles
+        if (description || category) {
+            var searchTerm = description || category;
+            var kb = new GlideRecord('kb_knowledge');
+            kb.addQuery('workflow_state', 'published');
+            var qc = kb.addQuery('short_description', 'CONTAINS', searchTerm);
+            qc.addOrCondition('text', 'CONTAINS', searchTerm);
+            if (category) {
+                qc.addOrCondition('short_description', 'CONTAINS', category);
+            }
+            kb.setLimit(3);
+            kb.query();
+            while (kb.next()) {
+                result.articles.push({
+                    sys_id: kb.getUniqueValue(),
+                    title: kb.getValue('short_description'),
+                    preview: kb.getValue('text') ? kb.getValue('text').replace(/<[^>]*>/g, '').substring(0, 150) : ''
+                });
+            }
+        }
+        
+        // Check campus service status for the category
+        var svcMap = {
+            'wifi': 'Campus Wi-Fi',
+            'network': 'Campus Wi-Fi',
+            'lms': 'Learning Management System',
+            'erp': 'ERP System',
+            'vpn': 'VPN Service',
+            'printing': 'Printing Services',
+            'software': 'Library Systems'
+        };
+        
+        var svcName = svcMap[category] || '';
+        if (svcName) {
+            var svc = new GlideRecord('x_460303_campusc_0_svc_status');
+            svc.addQuery('name', svcName);
+            svc.setLimit(1);
+            svc.query();
+            if (svc.next()) {
+                result.serviceStatus = {
+                    name: svc.getValue('name'),
+                    status: svc.getValue('status'),
+                    incident_count: parseInt(svc.getValue('incident_count')) || 0
+                };
+            }
+        }
+        
+        return JSON.stringify(result);
+    },
+
+    // Create incident from assistant
+    createIncidentFromAssistant: function() {
+        var shortDesc = this.getParameter('sysparm_short_description') || '';
+        var description = this.getParameter('sysparm_description') || '';
+        var category = this.getParameter('sysparm_category') || '';
+        var urgency = this.getParameter('sysparm_urgency') || '3';
+        
+        var gr = new GlideRecord('incident');
+        gr.initialize();
+        gr.setValue('short_description', shortDesc);
+        gr.setValue('description', description);
+        gr.setValue('category', category);
+        gr.setValue('urgency', urgency);
+        gr.setValue('caller_id', gs.getUserID());
+        gr.setValue('contact_type', 'self-service');
+        var sysId = gr.insert();
+        
+        if (sysId) {
+            var inc = new GlideRecord('incident');
+            inc.get(sysId);
+            return JSON.stringify({
+                success: true,
+                sys_id: sysId,
+                number: inc.getValue('number')
+            });
+        }
+        return JSON.stringify({ success: false, error: 'Failed to create incident' });
+    },
+
+    // Get user's resolved incidents for feedback
+    getResolvedIncidents: function() {
+        var userId = gs.getUserID();
+        var result = [];
+        var gr = new GlideRecord('incident');
+        gr.addQuery('caller_id', userId);
+        gr.addQuery('state', 'IN', '6,7'); // resolved or closed
+        gr.orderByDesc('sys_updated_on');
+        gr.setLimit(20);
+        gr.query();
+        while (gr.next()) {
+            result.push({
+                sys_id: gr.getUniqueValue(),
+                number: gr.getValue('number'),
+                short_description: gr.getValue('short_description')
+            });
+        }
+        return JSON.stringify(result);
+    },
+
+    // Submit feedback
+    submitFeedback: function() {
+        var incidentId = this.getParameter('sysparm_incident');
+        var rating = parseInt(this.getParameter('sysparm_rating')) || 0;
+        var comments = this.getParameter('sysparm_comments') || '';
+        
+        if (!incidentId || rating < 1 || rating > 5) {
+            return JSON.stringify({ success: false, error: 'Invalid input' });
+        }
+        
+        // Check if feedback already exists for this incident
+        var existing = new GlideRecord('x_460303_campusc_0_feedback');
+        existing.addQuery('incident', incidentId);
+        existing.addQuery('user', gs.getUserID());
+        existing.setLimit(1);
+        existing.query();
+        if (existing.next()) {
+            return JSON.stringify({ success: false, error: 'You have already submitted feedback for this ticket' });
+        }
+        
+        var fb = new GlideRecord('x_460303_campusc_0_feedback');
+        fb.initialize();
+        fb.setValue('incident', incidentId);
+        fb.setValue('user', gs.getUserID());
+        fb.setValue('rating', rating);
+        fb.setValue('comments', comments);
+        var id = fb.insert();
+        return JSON.stringify({ success: !!id });
+    },
+
+    // Get feedback statistics
+    getFeedbackStats: function() {
+        var result = {
+            totalReviews: 0,
+            avgRating: 0,
+            distribution: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 }
+        };
+        
+        // Count by rating
+        var agg = new GlideAggregate('x_460303_campusc_0_feedback');
+        agg.addAggregate('COUNT');
+        agg.groupBy('rating');
+        agg.query();
+        var total = 0;
+        var sum = 0;
+        while (agg.next()) {
+            var r = parseInt(agg.getValue('rating'));
+            var c = parseInt(agg.getAggregate('COUNT'));
+            if (r >= 1 && r <= 5) {
+                result.distribution[r] = c;
+                total += c;
+                sum += r * c;
+            }
+        }
+        result.totalReviews = total;
+        result.avgRating = total > 0 ? Math.round((sum / total) * 10) / 10 : 0;
+        
+        return JSON.stringify(result);
+    },
+
+    // Get duplicate info for an incident
+    getDuplicateInfo: function() {
+        var incidentId = this.getParameter('sysparm_incident');
+        var result = { isDuplicate: false, isMaster: false, links: [] };
+        
+        if (!incidentId) return JSON.stringify(result);
+        
+        // Check if this is a duplicate
+        var inc = new GlideRecord('incident');
+        if (inc.get(incidentId)) {
+            var dupOf = inc.getValue('x_460303_campusc_0_duplicate_of');
+            if (dupOf) {
+                result.isDuplicate = true;
+                var master = new GlideRecord('incident');
+                if (master.get(dupOf)) {
+                    result.masterNumber = master.getValue('number');
+                    result.masterDescription = master.getValue('short_description');
+                    result.masterSysId = master.getUniqueValue();
+                }
+            }
+            result.isMaster = inc.getValue('x_460303_campusc_0_is_master') == '1';
+            result.dupCount = parseInt(inc.getValue('x_460303_campusc_0_dup_count')) || 0;
+            result.riskLevel = inc.getValue('x_460303_campusc_0_risk_level') || '';
+            result.riskScore = parseInt(inc.getValue('x_460303_campusc_0_risk_score')) || 0;
+            result.riskReason = inc.getValue('x_460303_campusc_0_risk_reason') || '';
+        }
+        
+        // Get duplicate links
+        var link = new GlideRecord('x_460303_campusc_0_dup_link');
+        link.addQuery('master_incident', incidentId)
+            .addOrCondition('duplicate_incident', incidentId);
+        link.query();
+        while (link.next()) {
+            result.links.push({
+                score: parseInt(link.getValue('similarity_score')),
+                details: link.getValue('match_details'),
+                masterNumber: link.getDisplayValue('master_incident'),
+                dupNumber: link.getDisplayValue('duplicate_incident')
+            });
+        }
+        
+        return JSON.stringify(result);
+    },
+
+    // Get detailed catalog item info with variables
+    getCatalogItemDetail: function() {
+        var itemId = this.getParameter('sysparm_item_id');
+        if (!itemId) return JSON.stringify({ error: 'No item ID' });
+        
+        var gr = new GlideRecord('sc_cat_item');
+        if (!gr.get(itemId)) return JSON.stringify({ error: 'Item not found' });
+        
+        var result = {
+            sys_id: gr.getUniqueValue(),
+            name: gr.getValue('name'),
+            short_description: gr.getValue('short_description'),
+            description: gr.getValue('description') || '',
+            category: gr.getDisplayValue('category'),
+            price: gr.getValue('price') || '0',
+            delivery_time: gr.getDisplayValue('delivery_time') || 'Standard'
+        };
+        
+        // Get item variables
+        var vars = [];
+        var varGr = new GlideRecord('item_option_new');
+        varGr.addQuery('cat_item', itemId);
+        varGr.addQuery('active', true);
+        varGr.orderBy('order');
+        varGr.query();
+        while (varGr.next()) {
+            vars.push({
+                name: varGr.getValue('name'),
+                label: varGr.getValue('question_text'),
+                type: varGr.getValue('type'),
+                mandatory: varGr.getValue('mandatory') === 'true',
+                order: parseInt(varGr.getValue('order')) || 0
+            });
+        }
+        result.variables = vars;
+        
+        return JSON.stringify(result);
+    },
+    
+    // Submit a catalog request with variables
+    submitCatalogOrder: function() {
+        var itemId = this.getParameter('sysparm_item_id');
+        if (!itemId) return JSON.stringify({ success: false, error: 'No item ID' });
+        
+        try {
+            var cart = new sn_sc.CatItem(itemId);
+            var request = cart.orderNow();
+            return JSON.stringify({
+                success: true,
+                request_number: request.number,
+                request_id: request.sys_id
+            });
+        } catch(e) {
+            // Fallback: create a basic request
+            var req = new GlideRecord('sc_request');
+            req.initialize();
+            req.setValue('requested_for', gs.getUserID());
+            req.setValue('description', 'Request for: ' + itemId);
+            var reqId = req.insert();
+            
+            var item = new GlideRecord('sc_req_item');
+            item.initialize();
+            item.setValue('request', reqId);
+            item.setValue('cat_item', itemId);
+            item.setValue('requested_for', gs.getUserID());
+            item.insert();
+            
+            return JSON.stringify({
+                success: true,
+                request_id: reqId
+            });
+        }
+    },
+
+    type: 'CampusCareAjax'
+});
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-01 08:56:16</sys_created_on>
+        <sys_id>86de90ede2a542099d97d5abafd6af22</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>CampusCareAjax</sys_name>
+        <sys_package display_value="CampusCare" source="x_460303_campusc_0">f7d9f507933c5f1048e07a5efaba10a7</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="CampusCare">f7d9f507933c5f1048e07a5efaba10a7</sys_scope>
+        <sys_update_name>sys_script_include_86de90ede2a542099d97d5abafd6af22</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-01 08:56:16</sys_updated_on>
+    </sys_script_include>
+</record_update>

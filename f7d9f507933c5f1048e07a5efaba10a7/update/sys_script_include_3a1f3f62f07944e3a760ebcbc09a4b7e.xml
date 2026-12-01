@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_460303_campusc_0.DuplicateDetector</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Deterministic duplicate incident detection using weighted scoring with Jaccard similarity</description>
+        <mobile_callable>false</mobile_callable>
+        <name>DuplicateDetector</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var DuplicateDetector = Class.create();
+DuplicateDetector.prototype = {
+    // Configuration
+    DUPLICATE_THRESHOLD: 70,
+    CATEGORY_WEIGHT: 30,
+    LOCATION_WEIGHT: 30,
+    KEYWORD_WEIGHT: 40,
+    
+    STOP_WORDS: ['the','a','an','is','are','was','were','be','been','being',
+        'have','has','had','do','does','did','will','would','could','should',
+        'may','might','shall','can','need','dare','ought','used','to','of',
+        'in','for','on','with','at','by','from','as','into','through','during',
+        'before','after','above','below','between','out','off','over','under',
+        'again','further','then','once','here','there','when','where','why',
+        'how','all','both','each','few','more','most','other','some','such',
+        'no','nor','not','only','own','same','so','than','too','very','just',
+        'because','but','and','or','if','while','about','up','it','its','i',
+        'my','me','we','our','you','your','he','she','they','them','this',
+        'that','these','those','what','which','who','whom'],
+
+    initialize: function() {},
+
+    // Main method: check a new incident for duplicates
+    // Returns: { found: boolean, masterIncident: string|null, score: number, details: object }
+    findDuplicate: function(newIncident) {
+        // newIncident is a GlideRecord for the new incident being inserted
+        var category = newIncident.getValue('category') || '';
+        var subcategory = newIncident.getValue('subcategory') || '';
+        var shortDesc = newIncident.getValue('short_description') || '';
+        var location = newIncident.getValue('location') || '';
+        var cmdbCi = newIncident.getValue('cmdb_ci') || '';
+        var campusSvc = newIncident.getValue('x_460303_campusc_0_campus_svc') || '';
+
+        // Query eligible open incidents (not the current one)
+        var gr = new GlideRecord('incident');
+        gr.addQuery('state', 'NOT IN', '6,7,8'); // Not Resolved, Closed, Cancelled
+        gr.addQuery('sys_id', '!=', newIncident.getUniqueValue());
+        gr.orderBy('sys_created_on'); // Oldest first to find the original
+        gr.query();
+
+        var bestMatch = null;
+        var bestScore = 0;
+
+        while (gr.next()) {
+            var score = this._calculateScore(
+                category, subcategory, shortDesc, location, cmdbCi, campusSvc,
+                gr.getValue('category') || '',
+                gr.getValue('subcategory') || '',
+                gr.getValue('short_description') || '',
+                gr.getValue('location') || '',
+                gr.getValue('cmdb_ci') || '',
+                gr.getValue('x_460303_campusc_0_campus_svc') || ''
+            );
+
+            if (score.total > bestScore && score.total >= this.DUPLICATE_THRESHOLD) {
+                bestScore = score.total;
+                bestMatch = {
+                    sysId: gr.getUniqueValue(),
+                    number: gr.getValue('number'),
+                    score: score
+                };
+            }
+        }
+
+        if (bestMatch) {
+            return {
+                found: true,
+                masterIncidentId: bestMatch.sysId,
+                masterIncidentNumber: bestMatch.number,
+                score: bestMatch.score.total,
+                details: bestMatch.score
+            };
+        }
+
+        return { found: false, masterIncidentId: null, masterIncidentNumber: null, score: 0, details: {} };
+    },
+
+    // Calculate composite similarity score
+    _calculateScore: function(cat1, subcat1, desc1, loc1, ci1, svc1, cat2, subcat2, desc2, loc2, ci2, svc2) {
+        var categoryScore = this._categoryScore(cat1, subcat1, cat2, subcat2);
+        var locationScore = this._locationScore(loc1, ci1, svc1, loc2, ci2, svc2);
+        var keywordScore = this._keywordScore(desc1, desc2);
+
+        var total = Math.round(
+            (categoryScore * this.CATEGORY_WEIGHT / 100) +
+            (locationScore * this.LOCATION_WEIGHT / 100) +
+            (keywordScore * this.KEYWORD_WEIGHT / 100)
+        );
+
+        return {
+            total: total,
+            categoryScore: categoryScore,
+            locationScore: locationScore,
+            keywordScore: keywordScore,
+            categoryMatch: categoryScore > 0,
+            locationMatch: locationScore > 0
+        };
+    },
+
+    // Category/subcategory match (0 or 100)
+    _categoryScore: function(cat1, subcat1, cat2, subcat2) {
+        if (!cat1 || !cat2) return 0;
+        if (cat1 === cat2) {
+            if (subcat1 && subcat2 && subcat1 === subcat2) return 100;
+            if (subcat1 && subcat2 && subcat1 !== subcat2) return 50;
+            return 75; // Category matches but subcategory missing or partial
+        }
+        return 0;
+    },
+
+    // Location/CI/Service match
+    _locationScore: function(loc1, ci1, svc1, loc2, ci2, svc2) {
+        var score = 0;
+        var factors = 0;
+        
+        if (svc1 && svc2) {
+            factors++;
+            if (svc1 === svc2) score += 100;
+        }
+        if (ci1 && ci2) {
+            factors++;
+            if (ci1 === ci2) score += 100;
+        }
+        if (loc1 && loc2) {
+            factors++;
+            if (loc1 === loc2) score += 100;
+        }
+        
+        if (factors === 0) return 0;
+        return Math.round(score / factors);
+    },
+
+    // Jaccard similarity on tokenized short descriptions
+    _keywordScore: function(desc1, desc2) {
+        if (!desc1 || !desc2) return 0;
+        
+        var tokens1 = this._tokenize(desc1);
+        var tokens2 = this._tokenize(desc2);
+        
+        if (tokens1.length === 0 || tokens2.length === 0) return 0;
+        
+        // Calculate Jaccard similarity: |A ∩ B| / |A ∪ B|
+        var set1 = {};
+        var set2 = {};
+        for (var i = 0; i < tokens1.length; i++) set1[tokens1[i]] = true;
+        for (var j = 0; j < tokens2.length; j++) set2[tokens2[j]] = true;
+        
+        var intersection = 0;
+        var union = 0;
+        
+        for (var key in set1) {
+            if (set2[key]) intersection++;
+            union++;
+        }
+        for (var key2 in set2) {
+            if (!set1[key2]) union++;
+        }
+        
+        if (union === 0) return 0;
+        return Math.round((intersection / union) * 100);
+    },
+
+    // Tokenize and normalize text, removing stop words
+    _tokenize: function(text) {
+        var normalized = text.toLowerCase().replace(/[^a-z0-9\s]/g, ' ');
+        var words = normalized.split(/\s+/);
+        var stopSet = {};
+        for (var i = 0; i < this.STOP_WORDS.length; i++) {
+            stopSet[this.STOP_WORDS[i]] = true;
+        }
+        var result = [];
+        for (var j = 0; j < words.length; j++) {
+            var word = words[j].trim();
+            if (word.length > 1 && !stopSet[word]) {
+                result.push(word);
+            }
+        }
+        return result;
+    },
+
+    // Create the duplicate link record after detection
+    linkDuplicate: function(masterIncidentId, duplicateIncidentId, score) {
+        // Create duplicate link record
+        var link = new GlideRecord('x_460303_campusc_0_dup_link');
+        link.initialize();
+        link.setValue('master_incident', masterIncidentId);
+        link.setValue('duplicate_incident', duplicateIncidentId);
+        link.setValue('similarity_score', score.total);
+        link.setValue('category_match', score.categoryMatch);
+        link.setValue('location_match', score.locationMatch);
+        link.setValue('keyword_score', score.keywordScore);
+        link.setValue('match_details', 
+            'Category: ' + score.categoryScore + '/100, ' +
+            'Location/CI: ' + score.locationScore + '/100, ' +
+            'Keywords: ' + score.keywordScore + '/100, ' +
+            'Total: ' + score.total + '/100'
+        );
+        link.insert();
+
+        // Update the new incident's duplicate fields
+        var dup = new GlideRecord('incident');
+        if (dup.get(duplicateIncidentId)) {
+            dup.setValue('x_460303_campusc_0_duplicate_of', masterIncidentId);
+            dup.update();
+        }
+
+        // Mark the master and increment count
+        var master = new GlideRecord('incident');
+        if (master.get(masterIncidentId)) {
+            master.setValue('x_460303_campusc_0_is_master', true);
+            var currentCount = parseInt(master.getValue('x_460303_campusc_0_dup_count') || '0');
+            master.setValue('x_460303_campusc_0_dup_count', currentCount + 1);
+            master.update();
+        }
+
+        // Add the duplicate's caller to the master incident's watch list
+        var dupInc = new GlideRecord('incident');
+        if (dupInc.get(duplicateIncidentId)) {
+            var callerId = dupInc.getValue('caller_id');
+            if (callerId) {
+                var masterRec = new GlideRecord('incident');
+                if (masterRec.get(masterIncidentId)) {
+                    var currentWatchList = masterRec.getValue('watch_list') || '';
+                    if (currentWatchList.indexOf(callerId) === -1) {
+                        if (currentWatchList) {
+                            masterRec.setValue('watch_list', currentWatchList + ',' + callerId);
+                        } else {
+                            masterRec.setValue('watch_list', callerId);
+                        }
+                        masterRec.autoSysFields(false);
+                        masterRec.update();
+                    }
+                }
+            }
+        }
+    },
+
+    type: 'DuplicateDetector'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-01 08:56:16</sys_created_on>
+        <sys_id>3a1f3f62f07944e3a760ebcbc09a4b7e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>DuplicateDetector</sys_name>
+        <sys_package display_value="CampusCare" source="x_460303_campusc_0">f7d9f507933c5f1048e07a5efaba10a7</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="CampusCare">f7d9f507933c5f1048e07a5efaba10a7</sys_scope>
+        <sys_update_name>sys_script_include_3a1f3f62f07944e3a760ebcbc09a4b7e</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-01 08:56:16</sys_updated_on>
+    </sys_script_include>
+</record_update>

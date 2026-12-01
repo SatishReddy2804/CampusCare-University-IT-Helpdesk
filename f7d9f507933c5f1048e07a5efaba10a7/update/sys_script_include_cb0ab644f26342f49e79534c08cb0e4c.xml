@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_460303_campusc_0.SLARiskCalculator</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Workload-weighted SLA risk scoring engine with configurable thresholds</description>
+        <mobile_callable>false</mobile_callable>
+        <name>SLARiskCalculator</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var SLARiskCalculator = Class.create();
+SLARiskCalculator.prototype = {
+    // Default weights (overridden by config if exists)
+    DEFAULT_SLA_WEIGHT: 0.50,
+    DEFAULT_PRIORITY_WEIGHT: 0.25,
+    DEFAULT_WORKLOAD_WEIGHT: 0.25,
+    
+    // Default thresholds
+    DEFAULT_LOW_MAX: 39,
+    DEFAULT_MEDIUM_MAX: 69,
+    DEFAULT_HIGH_MAX: 84,
+
+    // Priority weights (normalized to 0-100 scale)
+    PRIORITY_SCORES: { '1': 100, '2': 75, '3': 50, '4': 25, '5': 10 },
+
+    // Workload thresholds  
+    WORKLOAD_LIGHT: 5,   // 0-5 tickets = low workload
+    WORKLOAD_MODERATE: 10, // 6-10 = moderate
+    WORKLOAD_HEAVY: 15,   // 11-15 = heavy
+    // 16+ = overloaded
+
+    initialize: function() {
+        this._loadConfig();
+    },
+
+    _loadConfig: function() {
+        var gr = new GlideRecord('x_460303_campusc_0_risk_cfg');
+        gr.addQuery('active', true);
+        gr.orderByDesc('sys_updated_on');
+        gr.setLimit(1);
+        gr.query();
+
+        if (gr.next()) {
+            this.slaWeight = parseFloat(gr.getValue('sla_weight')) || this.DEFAULT_SLA_WEIGHT;
+            this.priorityWeight = parseFloat(gr.getValue('priority_weight')) || this.DEFAULT_PRIORITY_WEIGHT;
+            this.workloadWeight = parseFloat(gr.getValue('workload_weight')) || this.DEFAULT_WORKLOAD_WEIGHT;
+            this.lowMax = parseInt(gr.getValue('low_max')) || this.DEFAULT_LOW_MAX;
+            this.mediumMax = parseInt(gr.getValue('medium_max')) || this.DEFAULT_MEDIUM_MAX;
+            this.highMax = parseInt(gr.getValue('high_max')) || this.DEFAULT_HIGH_MAX;
+        } else {
+            this.slaWeight = this.DEFAULT_SLA_WEIGHT;
+            this.priorityWeight = this.DEFAULT_PRIORITY_WEIGHT;
+            this.workloadWeight = this.DEFAULT_WORKLOAD_WEIGHT;
+            this.lowMax = this.DEFAULT_LOW_MAX;
+            this.mediumMax = this.DEFAULT_MEDIUM_MAX;
+            this.highMax = this.DEFAULT_HIGH_MAX;
+        }
+    },
+
+    // Calculate risk for a single incident
+    // Returns: { score: number, level: string, reason: string, components: object }
+    calculateRisk: function(incidentGr) {
+        var slaElapsed = this._getSLAElapsedPercentage(incidentGr);
+        var priorityScore = this._getPriorityScore(incidentGr);
+        var workloadScore = this._getAgentWorkloadScore(incidentGr);
+
+        var riskScore = Math.round(
+            (slaElapsed * this.slaWeight) +
+            (priorityScore * this.priorityWeight) +
+            (workloadScore * this.workloadWeight)
+        );
+
+        riskScore = Math.min(100, Math.max(0, riskScore));
+        var riskLevel = this._classifyRisk(riskScore);
+        
+        var reason = 'SLA: ' + Math.round(slaElapsed) + '% elapsed (w:' + this.slaWeight + '), ' +
+            'Priority: P' + incidentGr.getValue('priority') + ' (' + Math.round(priorityScore) + '/100, w:' + this.priorityWeight + '), ' +
+            'Workload: ' + Math.round(workloadScore) + '/100 (w:' + this.workloadWeight + ')';
+
+        return {
+            score: riskScore,
+            level: riskLevel,
+            reason: reason,
+            components: {
+                slaElapsed: Math.round(slaElapsed),
+                priorityScore: Math.round(priorityScore),
+                workloadScore: Math.round(workloadScore)
+            }
+        };
+    },
+
+    _getSLAElapsedPercentage: function(incidentGr) {
+        // Check task_sla for active SLA records
+        var taskSla = new GlideRecord('task_sla');
+        taskSla.addQuery('task', incidentGr.getUniqueValue());
+        taskSla.addQuery('stage', '!=', 'cancelled');
+        taskSla.addQuery('active', true);
+        taskSla.orderByDesc('percentage'); // Get the most critical one
+        taskSla.setLimit(1);
+        taskSla.query();
+
+        if (taskSla.next()) {
+            return parseFloat(taskSla.getValue('percentage')) || 0;
+        }
+        return 0; // No active SLA
+    },
+
+    _getPriorityScore: function(incidentGr) {
+        var priority = incidentGr.getValue('priority') || '4';
+        return this.PRIORITY_SCORES[priority] || 25;
+    },
+
+    _getAgentWorkloadScore: function(incidentGr) {
+        var assignedTo = incidentGr.getValue('assigned_to');
+        if (!assignedTo) return 50; // Unassigned = moderate risk
+
+        // Count open incidents for this agent
+        var ga = new GlideAggregate('incident');
+        ga.addQuery('assigned_to', assignedTo);
+        ga.addQuery('state', 'NOT IN', '6,7,8'); // Not Resolved, Closed, Cancelled
+        ga.addAggregate('COUNT');
+        ga.query();
+
+        var count = 0;
+        if (ga.next()) {
+            count = parseInt(ga.getAggregate('COUNT')) || 0;
+        }
+
+        // Normalize to 0-100 scale
+        if (count <= this.WORKLOAD_LIGHT) return Math.round((count / this.WORKLOAD_LIGHT) * 25);
+        if (count <= this.WORKLOAD_MODERATE) return 25 + Math.round(((count - this.WORKLOAD_LIGHT) / (this.WORKLOAD_MODERATE - this.WORKLOAD_LIGHT)) * 25);
+        if (count <= this.WORKLOAD_HEAVY) return 50 + Math.round(((count - this.WORKLOAD_MODERATE) / (this.WORKLOAD_HEAVY - this.WORKLOAD_MODERATE)) * 25);
+        return Math.min(100, 75 + Math.round(((count - this.WORKLOAD_HEAVY) / 10) * 25));
+    },
+
+    _classifyRisk: function(score) {
+        if (score <= this.lowMax) return 'low';
+        if (score <= this.mediumMax) return 'medium';
+        if (score <= this.highMax) return 'high';
+        return 'critical';
+    },
+
+    // Evaluate all active incidents with SLAs and update risk fields
+    evaluateAll: function() {
+        var gr = new GlideRecord('incident');
+        gr.addQuery('state', 'NOT IN', '6,7,8');
+        gr.addNotNullQuery('assigned_to');
+        gr.query();
+
+        var evaluated = 0;
+        var elevated = 0;
+
+        while (gr.next()) {
+            var result = this.calculateRisk(gr);
+            var previousLevel = gr.getValue('x_460303_campusc_0_risk_level') || '';
+            
+            gr.setValue('x_460303_campusc_0_risk_score', result.score);
+            gr.setValue('x_460303_campusc_0_risk_level', result.level);
+            gr.setValue('x_460303_campusc_0_risk_reason', result.reason);
+            gr.setValue('x_460303_campusc_0_last_risk_eval', new GlideDateTime().getDisplayValue());
+            gr.autoSysFields(false);
+            gr.update();
+            
+            evaluated++;
+            
+            // Track newly elevated risks
+            if (this._isElevated(previousLevel, result.level)) {
+                elevated++;
+            }
+        }
+
+        return { evaluated: evaluated, elevated: elevated };
+    },
+
+    _isElevated: function(previousLevel, newLevel) {
+        var levels = { '': 0, 'low': 1, 'medium': 2, 'high': 3, 'critical': 4 };
+        return (levels[newLevel] || 0) > (levels[previousLevel] || 0) && (levels[newLevel] || 0) >= 3;
+    },
+
+    type: 'SLARiskCalculator'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-01 08:56:17</sys_created_on>
+        <sys_id>cb0ab644f26342f49e79534c08cb0e4c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SLARiskCalculator</sys_name>
+        <sys_package display_value="CampusCare" source="x_460303_campusc_0">f7d9f507933c5f1048e07a5efaba10a7</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="CampusCare">f7d9f507933c5f1048e07a5efaba10a7</sys_scope>
+        <sys_update_name>sys_script_include_cb0ab644f26342f49e79534c08cb0e4c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-01 08:56:17</sys_updated_on>
+    </sys_script_include>
+</record_update>

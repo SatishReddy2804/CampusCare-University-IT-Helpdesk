@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="all_tables.query_hints=true,email_client=true,hasWorkflow=true,live_feed=true,query_hints=true" audit="true" db_object_id="b0e4363b8c5503100a22deb6dd2b4e97" extends="task" label="Incident" max_length="40" name="incident" text_index="true" type="collection">
+        <element label="SLA Risk Level" name="x_460303_campusc_0_risk_level" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Critical" sequence="4" value="critical"/>
+                <element inactive_on_update="false" label="Medium" sequence="2" value="medium"/>
+                <element inactive_on_update="false" label="High" sequence="3" value="high"/>
+                <element inactive_on_update="false" label="Low" sequence="1" value="low"/>
+            </choice>
+        </element>
+        <element label="Last Risk Evaluation" name="x_460303_campusc_0_last_risk_eval" type="glide_date_time"/>
+        <element label="Risk Reason" max_length="500" name="x_460303_campusc_0_risk_reason" type="string"/>
+        <element label="Is Master Incident" name="x_460303_campusc_0_is_master" type="boolean"/>
+        <element label="Duplicate Of (Master)" name="x_460303_campusc_0_duplicate_of" reference="incident" type="reference"/>
+        <element label="Campus Service" name="x_460303_campusc_0_campus_svc" reference="x_460303_campusc_0_svc_status" type="reference"/>
+        <element label="SLA Risk Score" name="x_460303_campusc_0_risk_score" type="integer"/>
+        <element default="0" label="Duplicate Count" name="x_460303_campusc_0_dup_count" type="integer"/>
+    </element>
+</database>

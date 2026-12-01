@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_form_sections form_id="49dd830154134da6afe173b236c9bfcf" sys_domain="global" table="x_460303_campusc_0_svc_status" version="3">
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 15:12:41</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>f3d23a62c2fe4659aef60d6a5c7c6484</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_460303_campusc_0_svc_status" name="x_460303_campusc_0_svc_status" sys_domain="global" view="Default view">49dd830154134da6afe173b236c9bfcf</sys_ui_form>
+            <sys_ui_section caption="Campus Service Status" display_value="Campus Service Status" name="x_460303_campusc_0_svc_status" sys_domain="global" view="Default view">dcade12c3bf4410a89d60ab3086e255c</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 15:12:41</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form action="INSERT_OR_UPDATE">
+            <name>x_460303_campusc_0_svc_status</name>
+            <roles/>
+            <sys_class_name>sys_ui_form</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>49dd830154134da6afe173b236c9bfcf</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_460303_campusc_0_svc_status</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="CampusCare" source="x_460303_campusc_0">f7d9f507933c5f1048e07a5efaba10a7</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="CampusCare">f7d9f507933c5f1048e07a5efaba10a7</sys_scope>
+            <sys_update_name>sys_ui_form_sections_49dd830154134da6afe173b236c9bfcf</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_form>
+    </sys_ui_form_sections>
+</record_update>

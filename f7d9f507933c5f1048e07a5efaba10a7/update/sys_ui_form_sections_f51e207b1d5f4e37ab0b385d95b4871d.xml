@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_form_sections form_id="f51e207b1d5f4e37ab0b385d95b4871d" sys_domain="global" table="x_460303_campusc_0_dup_link" version="3">
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 15:12:41</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>e8eb418771e64803a2b3d9d9d324199c</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_460303_campusc_0_dup_link" name="x_460303_campusc_0_dup_link" sys_domain="global" view="Default view">f51e207b1d5f4e37ab0b385d95b4871d</sys_ui_form>
+            <sys_ui_section caption="Duplicate Incident Link" display_value="Duplicate Incident Link" name="x_460303_campusc_0_dup_link" sys_domain="global" view="Default view">4fabc45c95ec418ebf6912b5583d7e10</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 15:12:41</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form action="INSERT_OR_UPDATE">
+            <name>x_460303_campusc_0_dup_link</name>
+            <roles/>
+            <sys_class_name>sys_ui_form</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>f51e207b1d5f4e37ab0b385d95b4871d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_460303_campusc_0_dup_link</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="CampusCare" source="x_460303_campusc_0">f7d9f507933c5f1048e07a5efaba10a7</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="CampusCare">f7d9f507933c5f1048e07a5efaba10a7</sys_scope>
+            <sys_update_name>sys_ui_form_sections_f51e207b1d5f4e37ab0b385d95b4871d</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_form>
+    </sys_ui_form_sections>
+</record_update>

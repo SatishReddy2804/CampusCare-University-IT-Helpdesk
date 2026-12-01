@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_properties">
+    <sys_properties action="INSERT_OR_UPDATE">
+        <choices/>
+        <description>Application display title shown in the portal header</description>
+        <ignore_cache>false</ignore_cache>
+        <is_private>false</is_private>
+        <name>x_460303_campusc_0.app.title</name>
+        <read_roles/>
+        <suffix>app.title</suffix>
+        <sys_class_name>sys_properties</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-01 11:09:08</sys_created_on>
+        <sys_id>46b8124d595a4e40a586f7e7f9d79c4c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_460303_campusc_0.app.title</sys_name>
+        <sys_package display_value="CampusCare" source="x_460303_campusc_0">f7d9f507933c5f1048e07a5efaba10a7</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="CampusCare">f7d9f507933c5f1048e07a5efaba10a7</sys_scope>
+        <sys_update_name>sys_properties_46b8124d595a4e40a586f7e7f9d79c4c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-01 11:09:08</sys_updated_on>
+        <type>string</type>
+        <value>CampusCare</value>
+        <write_roles/>
+    </sys_properties>
+    <sys_translated_text action="delete_multiple" query="documentkey=46b8124d595a4e40a586f7e7f9d79c4c"/>
+</record_update>

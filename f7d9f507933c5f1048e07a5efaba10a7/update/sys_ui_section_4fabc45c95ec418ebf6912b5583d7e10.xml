@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="Duplicate Incident Link" section_id="4fabc45c95ec418ebf6912b5583d7e10" sys_domain="global" table="x_460303_campusc_0_dup_link" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.begin_split</element>
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>8f90a871793a4ab9af5569a6f70a7620</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Duplicate Incident Link" display_value="Duplicate Incident Link" name="x_460303_campusc_0_dup_link" sys_domain="global" view="Default view">4fabc45c95ec418ebf6912b5583d7e10</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type>.begin_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>number</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>64ee20a4cbbe422d9e175f52606bd6ab</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Duplicate Incident Link" display_value="Duplicate Incident Link" name="x_460303_campusc_0_dup_link" sys_domain="global" view="Default view">4fabc45c95ec418ebf6912b5583d7e10</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>master_incident</element>
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>7a716935bcff4e358d095e87f68e3c75</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Duplicate Incident Link" display_value="Duplicate Incident Link" name="x_460303_campusc_0_dup_link" sys_domain="global" view="Default view">4fabc45c95ec418ebf6912b5583d7e10</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>similarity_score</element>
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>c5169c591eca41459cd22e03e64cdace</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Duplicate Incident Link" display_value="Duplicate Incident Link" name="x_460303_campusc_0_dup_link" sys_domain="global" view="Default view">4fabc45c95ec418ebf6912b5583d7e10</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>category_match</element>
+            <position>4</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>1bb4694f2de64034b60d56c28b492898</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Duplicate Incident Link" display_value="Duplicate Incident Link" name="x_460303_campusc_0_dup_link" sys_domain="global" view="Default view">4fabc45c95ec418ebf6912b5583d7e10</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>5</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>0dc491070b6d4b92a9e105a777e850f9</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Duplicate Incident Link" display_value="Duplicate Incident Link" name="x_460303_campusc_0_dup_link" sys_domain="global" view="Default view">4fabc45c95ec418ebf6912b5583d7e10</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>duplicate_incident</element>
+            <position>6</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>7bbfd14ea14b414bbdca0ded98b8dc1a</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Duplicate Incident Link" display_value="Duplicate Incident Link" name="x_460303_campusc_0_dup_link" sys_domain="global" view="Default view">4fabc45c95ec418ebf6912b5583d7e10</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>keyword_score</element>
+            <position>7</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>036782e430cb48d4848fdb398930d608</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Duplicate Incident Link" display_value="Duplicate Incident Link" name="x_460303_campusc_0_dup_link" sys_domain="global" view="Default view">4fabc45c95ec418ebf6912b5583d7e10</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>location_match</element>
+            <position>8</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>25a5f46257f44d88bb1eb96c61e5927e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Duplicate Incident Link" display_value="Duplicate Incident Link" name="x_460303_campusc_0_dup_link" sys_domain="global" view="Default view">4fabc45c95ec418ebf6912b5583d7e10</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>9</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>2d998c348fc0468585ba8439d3c98903</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Duplicate Incident Link" display_value="Duplicate Incident Link" name="x_460303_campusc_0_dup_link" sys_domain="global" view="Default view">4fabc45c95ec418ebf6912b5583d7e10</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>match_details</element>
+            <position>10</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>a87be7666b744eb883fe30187de4d21b</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Duplicate Incident Link" display_value="Duplicate Incident Link" name="x_460303_campusc_0_dup_link" sys_domain="global" view="Default view">4fabc45c95ec418ebf6912b5583d7e10</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption>Duplicate Incident Link</caption>
+            <header>false</header>
+            <name>x_460303_campusc_0_dup_link</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>4fabc45c95ec418ebf6912b5583d7e10</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_460303_campusc_0_dup_link</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="CampusCare" source="x_460303_campusc_0">f7d9f507933c5f1048e07a5efaba10a7</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="CampusCare">f7d9f507933c5f1048e07a5efaba10a7</sys_scope>
+            <sys_update_name>sys_ui_section_4fabc45c95ec418ebf6912b5583d7e10</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <title>false</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>

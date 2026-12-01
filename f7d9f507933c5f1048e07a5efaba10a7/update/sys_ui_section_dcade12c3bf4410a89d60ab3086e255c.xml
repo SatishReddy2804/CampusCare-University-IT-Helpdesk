@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="Campus Service Status" section_id="dcade12c3bf4410a89d60ab3086e255c" sys_domain="global" table="x_460303_campusc_0_svc_status" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.begin_split</element>
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>06a22fb1b27a47cd818af10b89e1556b</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Campus Service Status" display_value="Campus Service Status" name="x_460303_campusc_0_svc_status" sys_domain="global" view="Default view">dcade12c3bf4410a89d60ab3086e255c</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type>.begin_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>number</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>347da904544e40bbb1bdca8f4a364e1b</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Campus Service Status" display_value="Campus Service Status" name="x_460303_campusc_0_svc_status" sys_domain="global" view="Default view">dcade12c3bf4410a89d60ab3086e255c</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>name</element>
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>74ce73cf28cc435ea15499b339caa203</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Campus Service Status" display_value="Campus Service Status" name="x_460303_campusc_0_svc_status" sys_domain="global" view="Default view">dcade12c3bf4410a89d60ab3086e255c</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>status</element>
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>7bd1fdd1ad274463aeb6c52791dbc43e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Campus Service Status" display_value="Campus Service Status" name="x_460303_campusc_0_svc_status" sys_domain="global" view="Default view">dcade12c3bf4410a89d60ab3086e255c</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>icon</element>
+            <position>4</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>6fbd2445ed2842f6a71370dd1831413c</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Campus Service Status" display_value="Campus Service Status" name="x_460303_campusc_0_svc_status" sys_domain="global" view="Default view">dcade12c3bf4410a89d60ab3086e255c</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>5</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>642a279e582c44149d53f4b2b42c94b0</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Campus Service Status" display_value="Campus Service Status" name="x_460303_campusc_0_svc_status" sys_domain="global" view="Default view">dcade12c3bf4410a89d60ab3086e255c</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>cmdb_ci</element>
+            <position>6</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>695c07b4cbfc4226a73d022501d49a82</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Campus Service Status" display_value="Campus Service Status" name="x_460303_campusc_0_svc_status" sys_domain="global" view="Default view">dcade12c3bf4410a89d60ab3086e255c</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>order</element>
+            <position>7</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>a0370088dd1f474f9915e554a408731f</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Campus Service Status" display_value="Campus Service Status" name="x_460303_campusc_0_svc_status" sys_domain="global" view="Default view">dcade12c3bf4410a89d60ab3086e255c</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>incident_count</element>
+            <position>8</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>44541b4e67e74c0baf676389da7510bc</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Campus Service Status" display_value="Campus Service Status" name="x_460303_campusc_0_svc_status" sys_domain="global" view="Default view">dcade12c3bf4410a89d60ab3086e255c</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>last_updated</element>
+            <position>9</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>30b9dcb61b0e455fa1c4bf24fd19edbd</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Campus Service Status" display_value="Campus Service Status" name="x_460303_campusc_0_svc_status" sys_domain="global" view="Default view">dcade12c3bf4410a89d60ab3086e255c</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>10</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>5255b4154aec4830b52e57cb8a83a997</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Campus Service Status" display_value="Campus Service Status" name="x_460303_campusc_0_svc_status" sys_domain="global" view="Default view">dcade12c3bf4410a89d60ab3086e255c</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>description</element>
+            <position>11</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>5b253460a0514ed7aeed8e429ab12ed5</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Campus Service Status" display_value="Campus Service Status" name="x_460303_campusc_0_svc_status" sys_domain="global" view="Default view">dcade12c3bf4410a89d60ab3086e255c</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption>Campus Service Status</caption>
+            <header>false</header>
+            <name>x_460303_campusc_0_svc_status</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>dcade12c3bf4410a89d60ab3086e255c</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_460303_campusc_0_svc_status</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="CampusCare" source="x_460303_campusc_0">f7d9f507933c5f1048e07a5efaba10a7</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="CampusCare">f7d9f507933c5f1048e07a5efaba10a7</sys_scope>
+            <sys_update_name>sys_ui_section_dcade12c3bf4410a89d60ab3086e255c</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <title>false</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>

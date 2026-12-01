@@ -342,6 +342,96 @@ CampusCareAjax.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
         return JSON.stringify({ url: '/sp?id=sc_cat_item&sys_id=' + itemId });
     },
 
+    // Get assistant suggestions based on issue category
+    getAssistantSuggestions: function() {
+        var category = this.getParameter('sysparm_category') || '';
+        var description = this.getParameter('sysparm_description') || '';
+        
+        var result = {
+            articles: [],
+            serviceStatus: null,
+            suggestedCategory: category
+        };
+        
+        // Search knowledge articles
+        if (description || category) {
+            var searchTerm = description || category;
+            var kb = new GlideRecord('kb_knowledge');
+            kb.addQuery('workflow_state', 'published');
+            var qc = kb.addQuery('short_description', 'CONTAINS', searchTerm);
+            qc.addOrCondition('text', 'CONTAINS', searchTerm);
+            if (category) {
+                qc.addOrCondition('short_description', 'CONTAINS', category);
+            }
+            kb.setLimit(3);
+            kb.query();
+            while (kb.next()) {
+                result.articles.push({
+                    sys_id: kb.getUniqueValue(),
+                    title: kb.getValue('short_description'),
+                    preview: kb.getValue('text') ? kb.getValue('text').replace(/<[^>]*>/g, '').substring(0, 150) : ''
+                });
+            }
+        }
+        
+        // Check campus service status for the category
+        var svcMap = {
+            'wifi': 'Campus Wi-Fi',
+            'network': 'Campus Wi-Fi',
+            'lms': 'Learning Management System',
+            'erp': 'ERP System',
+            'vpn': 'VPN Service',
+            'printing': 'Printing Services',
+            'software': 'Library Systems'
+        };
+        
+        var svcName = svcMap[category] || '';
+        if (svcName) {
+            var svc = new GlideRecord('x_460303_campusc_0_svc_status');
+            svc.addQuery('name', svcName);
+            svc.setLimit(1);
+            svc.query();
+            if (svc.next()) {
+                result.serviceStatus = {
+                    name: svc.getValue('name'),
+                    status: svc.getValue('status'),
+                    incident_count: parseInt(svc.getValue('incident_count')) || 0
+                };
+            }
+        }
+        
+        return JSON.stringify(result);
+    },
+
+    // Create incident from assistant
+    createIncidentFromAssistant: function() {
+        var shortDesc = this.getParameter('sysparm_short_description') || '';
+        var description = this.getParameter('sysparm_description') || '';
+        var category = this.getParameter('sysparm_category') || '';
+        var urgency = this.getParameter('sysparm_urgency') || '3';
+        
+        var gr = new GlideRecord('incident');
+        gr.initialize();
+        gr.setValue('short_description', shortDesc);
+        gr.setValue('description', description);
+        gr.setValue('category', category);
+        gr.setValue('urgency', urgency);
+        gr.setValue('caller_id', gs.getUserID());
+        gr.setValue('contact_type', 'self-service');
+        var sysId = gr.insert();
+        
+        if (sysId) {
+            var inc = new GlideRecord('incident');
+            inc.get(sysId);
+            return JSON.stringify({
+                success: true,
+                sys_id: sysId,
+                number: inc.getValue('number')
+            });
+        }
+        return JSON.stringify({ success: false, error: 'Failed to create incident' });
+    },
+
     type: 'CampusCareAjax'
 });
 ]]></script>

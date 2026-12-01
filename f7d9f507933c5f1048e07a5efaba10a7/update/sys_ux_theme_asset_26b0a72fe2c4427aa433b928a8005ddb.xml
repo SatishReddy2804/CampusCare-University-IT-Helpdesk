@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_ux_theme_asset">
+    <sys_ux_theme_asset action="INSERT_OR_UPDATE">
+        <category>font</category>
+        <name>styles/global.css</name>
+        <sys_class_name>sys_ux_theme_asset</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-01 09:58:32</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>26b0a72fe2c4427aa433b928a8005ddb</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>styles/global.css</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="CampusCare" source="x_460303_campusc_0">f7d9f507933c5f1048e07a5efaba10a7</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="CampusCare">f7d9f507933c5f1048e07a5efaba10a7</sys_scope>
+        <sys_update_name>sys_ux_theme_asset_26b0a72fe2c4427aa433b928a8005ddb</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-01 09:58:32</sys_updated_on>
+    </sys_ux_theme_asset>
+    <sys_attachment action="INSERT_OR_UPDATE">
+        <average_image_color/>
+        <chunk_size_bytes>933336</chunk_size_bytes>
+        <compressed>true</compressed>
+        <content_type>text/css</content_type>
+        <file_name>styles/global.css</file_name>
+        <hash>dcb0a53c5dbf4a66496f82ab0532b002</hash>
+        <image_height/>
+        <image_width/>
+        <size_bytes>15540</size_bytes>
+        <size_compressed>2910</size_compressed>
+        <state>available</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-01 09:58:32</sys_created_on>
+        <sys_id>0032c1c16b6384a2bdcb0bd3cd1b4d50</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-01 09:58:32</sys_updated_on>
+        <table_name>sys_ux_theme_asset</table_name>
+        <table_sys_id>26b0a72fe2c4427aa433b928a8005ddb</table_sys_id>
+    </sys_attachment>
+    <sys_attachment_doc action="INSERT_OR_UPDATE">
+        <data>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</data>
+        <length>3880</length>
+        <position>0</position>
+        <sys_attachment display_value="styles/global.css" sys_id="0032c1c16b6384a2bdcb0bd3cd1b4d50">0032c1c16b6384a2bdcb0bd3cd1b4d50</sys_attachment>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-01 09:58:32</sys_created_on>
+        <sys_id>f8abe189abf1d38db4fcf53a4209263b</sys_id>
+    </sys_attachment_doc>
+</record_update>

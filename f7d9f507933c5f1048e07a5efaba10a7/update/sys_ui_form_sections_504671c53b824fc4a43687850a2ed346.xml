@@ -3,16 +3,16 @@
         <sys_ui_form_section action="INSERT_OR_UPDATE">
             <position>0</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_created_on>2026-12-01 15:12:41</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
             <sys_id>3195c35ed7d34021bc041704e253a38c</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_overrides/>
             <sys_ui_form display_value="x_460303_campusc_0_feedback" name="x_460303_campusc_0_feedback" sys_domain="global" view="Default view">504671c53b824fc4a43687850a2ed346</sys_ui_form>
-            <sys_ui_section display_value="">4cd7569825a54d47b4ff3a72726915ec</sys_ui_section>
+            <sys_ui_section caption="Student Feedback" display_value="Student Feedback" name="x_460303_campusc_0_feedback" sys_domain="global" view="Default view">4cd7569825a54d47b4ff3a72726915ec</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_updated_on>2026-12-01 15:12:41</sys_updated_on>
         </sys_ui_form_section>
         <sys_ui_form action="INSERT_OR_UPDATE">
             <name>x_460303_campusc_0_feedback</name>

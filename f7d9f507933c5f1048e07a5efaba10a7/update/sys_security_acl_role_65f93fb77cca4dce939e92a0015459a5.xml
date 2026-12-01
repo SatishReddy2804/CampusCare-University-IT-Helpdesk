@@ -13,6 +13,6 @@
         <sys_update_name>sys_security_acl_role_65f93fb77cca4dce939e92a0015459a5</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
         <sys_updated_on>2026-12-01 08:50:51</sys_updated_on>
-        <sys_user_role display_value="">5e07356d16ff45158b689ff8598df5e0</sys_user_role>
+        <sys_user_role display_value="x_460303_campusc_0.manager" name="x_460303_campusc_0.manager">5e07356d16ff45158b689ff8598df5e0</sys_user_role>
     </sys_security_acl_role>
 </record_update>

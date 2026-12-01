@@ -4,7 +4,7 @@
         <can_delegate>true</can_delegate>
         <description>CampusCare application administrator - full access to all configuration and data</description>
         <elevated_privilege>false</elevated_privilege>
-        <federated_id/>
+        <federated_id>3kQXLRzU5xNYLLEwEFuZeDEPOSvCTK8VJF6pTMuz0bY=</federated_id>
         <grantable>true</grantable>
         <includes_roles/>
         <name>x_460303_campusc_0.admin</name>

@@ -6,7 +6,6 @@
             <sys_class_name>sys_choice_set</sys_class_name>
             <sys_created_by>admin</sys_created_by>
             <sys_created_on>2026-12-01 08:50:50</sys_created_on>
-            <sys_id>e6351db1c6bf47879c64115c291de0d5</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_name>status</sys_name>
             <sys_package display_value="CampusCare" source="x_460303_campusc_0">f7d9f507933c5f1048e07a5efaba10a7</sys_package>
@@ -27,13 +26,12 @@
             <sequence>1</sequence>
             <synonyms/>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-01 08:50:50</sys_created_on>
+            <sys_created_on>2026-12-01 15:12:37</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>510ae32c065a47119a0f2cf02b5d68bd</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-01 08:50:50</sys_updated_on>
+            <sys_updated_on>2026-12-01 15:12:37</sys_updated_on>
             <value>operational</value>
         </sys_choice>
         <sys_choice action="INSERT_OR_UPDATE">
@@ -47,13 +45,12 @@
             <sequence>2</sequence>
             <synonyms/>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-01 08:50:50</sys_created_on>
+            <sys_created_on>2026-12-01 15:12:37</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>7e2691d9934e414389158f2672e9892c</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-01 08:50:50</sys_updated_on>
+            <sys_updated_on>2026-12-01 15:12:37</sys_updated_on>
             <value>degraded</value>
         </sys_choice>
         <sys_choice action="INSERT_OR_UPDATE">
@@ -67,13 +64,12 @@
             <sequence>3</sequence>
             <synonyms/>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-01 08:50:50</sys_created_on>
+            <sys_created_on>2026-12-01 15:12:37</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>0885e2f5682c477c8ee63ed92cdc5b49</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-01 08:50:50</sys_updated_on>
+            <sys_updated_on>2026-12-01 15:12:37</sys_updated_on>
             <value>outage</value>
         </sys_choice>
     </sys_choice>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="ec0e3e6bc10c4309a08ed4543936afd2" label="Student Feedback" name="x_460303_campusc_0_feedback" type="collection">
+        <element default="javascript:global.getNextObjNumberPadded();" label="Number" name="number" type="string"/>
+        <element label="Submitted By" name="user" reference="sys_user" type="reference"/>
+        <element label="Submitted On" name="submitted_on" type="glide_date_time"/>
+        <element display="true" label="Incident" mandatory="true" name="incident" reference="incident" type="reference"/>
+        <element label="Comments" max_length="2000" name="comments" type="multi_two_lines"/>
+        <element label="Rating" mandatory="true" name="rating" type="integer"/>
+        <index name="index">
+            <element name="incident"/>
+        </index>
+        <index name="index2">
+            <element name="user"/>
+        </index>
+    </element>
+</database>

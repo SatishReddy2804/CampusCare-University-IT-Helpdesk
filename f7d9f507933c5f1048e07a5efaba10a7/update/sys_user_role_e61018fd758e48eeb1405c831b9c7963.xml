@@ -4,7 +4,7 @@
         <can_delegate>true</can_delegate>
         <description>CampusCare student/requester - can submit tickets, view own records, browse knowledge base and campus status</description>
         <elevated_privilege>false</elevated_privilege>
-        <federated_id/>
+        <federated_id>ylazvQaR2Itvi/ED6vrF23eVBmmzgjEp77Ktm3IVVyE=</federated_id>
         <grantable>true</grantable>
         <includes_roles/>
         <name>x_460303_campusc_0.student</name>

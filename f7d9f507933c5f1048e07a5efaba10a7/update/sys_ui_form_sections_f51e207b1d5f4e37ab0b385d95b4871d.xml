@@ -3,16 +3,16 @@
         <sys_ui_form_section action="INSERT_OR_UPDATE">
             <position>0</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_created_on>2026-12-01 15:12:41</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
             <sys_id>e8eb418771e64803a2b3d9d9d324199c</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_overrides/>
             <sys_ui_form display_value="x_460303_campusc_0_dup_link" name="x_460303_campusc_0_dup_link" sys_domain="global" view="Default view">f51e207b1d5f4e37ab0b385d95b4871d</sys_ui_form>
-            <sys_ui_section display_value="">4fabc45c95ec418ebf6912b5583d7e10</sys_ui_section>
+            <sys_ui_section caption="Duplicate Incident Link" display_value="Duplicate Incident Link" name="x_460303_campusc_0_dup_link" sys_domain="global" view="Default view">4fabc45c95ec418ebf6912b5583d7e10</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_updated_on>2026-12-01 15:12:41</sys_updated_on>
         </sys_ui_form_section>
         <sys_ui_form action="INSERT_OR_UPDATE">
             <name>x_460303_campusc_0_dup_link</name>

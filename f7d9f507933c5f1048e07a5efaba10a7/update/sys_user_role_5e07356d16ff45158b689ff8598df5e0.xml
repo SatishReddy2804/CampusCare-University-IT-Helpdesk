@@ -4,7 +4,7 @@
         <can_delegate>true</can_delegate>
         <description>CampusCare IT manager - can view analytics, SLA risks, agent workload, and manage escalations</description>
         <elevated_privilege>false</elevated_privilege>
-        <federated_id/>
+        <federated_id>zL/vFqr82VzQaCxVhkd0IMZ6zvcNDQKZDSflNVbsNKA=</federated_id>
         <grantable>true</grantable>
         <includes_roles/>
         <name>x_460303_campusc_0.manager</name>

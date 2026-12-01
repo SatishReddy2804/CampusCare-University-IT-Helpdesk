@@ -4,7 +4,7 @@
         <can_delegate>true</can_delegate>
         <description>CampusCare IT support agent - can manage incidents, problems, and view agent dashboards</description>
         <elevated_privilege>false</elevated_privilege>
-        <federated_id/>
+        <federated_id>C56Nhy7VTSOTibC2/54gRF2BVZsMYtOsweg2FPTzdL4=</federated_id>
         <grantable>true</grantable>
         <includes_roles/>
         <name>x_460303_campusc_0.agent</name>

@@ -3,16 +3,16 @@
         <sys_ui_form_section action="INSERT_OR_UPDATE">
             <position>0</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-01 08:50:52</sys_created_on>
+            <sys_created_on>2026-12-01 15:12:41</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
             <sys_id>961ccb914b52412bb3f78db191faf309</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_overrides/>
             <sys_ui_form display_value="x_460303_campusc_0_risk_cfg" name="x_460303_campusc_0_risk_cfg" sys_domain="global" view="Default view">368b06b9711a46a7abf9a9398ebb4398</sys_ui_form>
-            <sys_ui_section display_value="">f4f7b18bfe8e414493ababa2035c61bf</sys_ui_section>
+            <sys_ui_section caption="SLA Risk Configuration" display_value="SLA Risk Configuration" name="x_460303_campusc_0_risk_cfg" sys_domain="global" view="Default view">f4f7b18bfe8e414493ababa2035c61bf</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-01 08:50:52</sys_updated_on>
+            <sys_updated_on>2026-12-01 15:12:41</sys_updated_on>
         </sys_ui_form_section>
         <sys_ui_form action="INSERT_OR_UPDATE">
             <name>x_460303_campusc_0_risk_cfg</name>

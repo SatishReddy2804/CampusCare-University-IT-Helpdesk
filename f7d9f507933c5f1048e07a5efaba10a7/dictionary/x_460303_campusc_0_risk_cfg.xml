@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="14b7ba2838f54a3093213b9dda26a31a" label="SLA Risk Configuration" name="x_460303_campusc_0_risk_cfg" type="collection">
+        <element default="69" label="Medium Risk Max" name="medium_max" type="integer"/>
+        <element default="0.25" label="Priority Weight" name="priority_weight" type="decimal"/>
+        <element default="15" label="Evaluation Interval (min)" name="eval_interval" type="integer"/>
+        <element display="true" label="Configuration Name" mandatory="true" max_length="100" name="name" type="string"/>
+        <element default="0.25" label="Workload Weight" name="workload_weight" type="decimal"/>
+        <element default="39" label="Low Risk Max" name="low_max" type="integer"/>
+        <element default="84" label="High Risk Max" name="high_max" type="integer"/>
+        <element default="0.5" label="SLA Elapsed Weight" name="sla_weight" type="decimal"/>
+        <element default="true" label="Active" name="active" type="boolean"/>
+    </element>
+</database>

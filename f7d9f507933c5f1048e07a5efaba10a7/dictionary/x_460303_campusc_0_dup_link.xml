@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="76cd497ff7b24afca4018585f9b948a2" label="Duplicate Incident Link" name="x_460303_campusc_0_dup_link" type="collection">
+        <element label="Duplicate Incident" mandatory="true" name="duplicate_incident" reference="incident" type="reference"/>
+        <element label="Similarity Score" name="similarity_score" type="integer"/>
+        <element label="Category Match" name="category_match" type="boolean"/>
+        <element label="Location/CI Match" name="location_match" type="boolean"/>
+        <element label="Match Details" max_length="4000" name="match_details" type="multi_two_lines"/>
+        <element label="Keyword Similarity Score" name="keyword_score" type="integer"/>
+        <element display="true" label="Master Incident" mandatory="true" name="master_incident" reference="incident" type="reference"/>
+        <element default="javascript:global.getNextObjNumberPadded();" label="Number" name="number" type="string"/>
+        <index name="index">
+            <element name="duplicate_incident"/>
+        </index>
+        <index name="index2">
+            <element name="master_incident"/>
+        </index>
+    </element>
+</database>

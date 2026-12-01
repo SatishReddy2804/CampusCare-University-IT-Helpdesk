@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>incident</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>CampusCare - Update Campus Pulse Status</name>
+        <order>300</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous) {
+    try {
+        var aggregator = new CampusPulseAggregator();
+        
+        // Find the campus service for this incident
+        var serviceId = aggregator.getServiceForIncident(current);
+        
+        if (serviceId) {
+            var result = aggregator.recalculateService(serviceId);
+            if (result) {
+                gs.info('CampusCare CampusPulse: Updated service ' + result.serviceId + 
+                    ' -> Status: ' + result.status + 
+                    ' (P1: ' + result.p1Count + ', P2: ' + result.p2Count + ')');
+            }
+        }
+        
+        // If the campus service changed (update), also recalculate the previous service
+        if (previous && previous.getValue('x_460303_campusc_0_campus_svc') && 
+            previous.getValue('x_460303_campusc_0_campus_svc') !== current.getValue('x_460303_campusc_0_campus_svc')) {
+            var prevServiceId = previous.getValue('x_460303_campusc_0_campus_svc');
+            aggregator.recalculateService(prevServiceId);
+        }
+    } catch (e) {
+        gs.error('CampusCare CampusPulse error: ' + e.message);
+    }
+})(current, previous);
+]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-01 08:56:16</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>15e58c1fb82f476992c22806612e318c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>CampusCare - Update Campus Pulse Status</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="CampusCare" source="x_460303_campusc_0">f7d9f507933c5f1048e07a5efaba10a7</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="CampusCare">f7d9f507933c5f1048e07a5efaba10a7</sys_scope>
+        <sys_update_name>sys_script_15e58c1fb82f476992c22806612e318c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-01 08:56:16</sys_updated_on>
+        <template/>
+        <when>async_always</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=15e58c1fb82f476992c22806612e318c"/>
+</record_update>

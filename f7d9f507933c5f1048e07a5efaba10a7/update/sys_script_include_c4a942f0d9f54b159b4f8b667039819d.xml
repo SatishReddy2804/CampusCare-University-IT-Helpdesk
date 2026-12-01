@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_460303_campusc_0.CampusPulseAggregator</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Deterministic campus service status aggregation based on open incident analysis</description>
+        <mobile_callable>false</mobile_callable>
+        <name>CampusPulseAggregator</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var CampusPulseAggregator = Class.create();
+CampusPulseAggregator.prototype = {
+    // Thresholds
+    OUTAGE_P1_COUNT: 2,       // 2+ P1 incidents = Outage
+    DEGRADED_HIGH_COUNT: 1,    // 1+ P1 or P2 incident = Degraded
+
+    initialize: function() {},
+
+    // Recalculate status for a specific campus service
+    recalculateService: function(serviceId) {
+        var svc = new GlideRecord('x_460303_campusc_0_svc_status');
+        if (!svc.get(serviceId)) return null;
+
+        var ciId = svc.getValue('cmdb_ci');
+        if (!ciId) return null;
+
+        // Count P1 open incidents for this service
+        var p1Count = this._countIncidents(serviceId, '1');
+        // Count P2 open incidents
+        var p2Count = this._countIncidents(serviceId, '2');
+        // Count all open incidents
+        var totalOpen = this._countAllOpenIncidents(serviceId);
+
+        var newStatus = this._determineStatus(p1Count, p2Count);
+        
+        svc.setValue('status', newStatus);
+        svc.setValue('incident_count', totalOpen);
+        svc.setValue('last_updated', new GlideDateTime().getDisplayValue());
+        svc.update();
+
+        return {
+            serviceId: serviceId,
+            status: newStatus,
+            p1Count: p1Count,
+            p2Count: p2Count,
+            totalOpen: totalOpen
+        };
+    },
+
+    // Recalculate status for ALL campus services
+    recalculateAll: function() {
+        var results = [];
+        var gr = new GlideRecord('x_460303_campusc_0_svc_status');
+        gr.query();
+        while (gr.next()) {
+            var result = this.recalculateService(gr.getUniqueValue());
+            if (result) results.push(result);
+        }
+        return results;
+    },
+
+    // Find the campus service associated with an incident
+    getServiceForIncident: function(incidentGr) {
+        var svcId = incidentGr.getValue('x_460303_campusc_0_campus_svc');
+        if (svcId) return svcId;
+        
+        // Try to find service by CMDB CI
+        var ciId = incidentGr.getValue('cmdb_ci');
+        if (ciId) {
+            var svc = new GlideRecord('x_460303_campusc_0_svc_status');
+            svc.addQuery('cmdb_ci', ciId);
+            svc.setLimit(1);
+            svc.query();
+            if (svc.next()) return svc.getUniqueValue();
+        }
+        return null;
+    },
+
+    _countIncidents: function(serviceId, priority) {
+        var ga = new GlideAggregate('incident');
+        ga.addQuery('x_460303_campusc_0_campus_svc', serviceId);
+        ga.addQuery('priority', priority);
+        ga.addQuery('state', 'NOT IN', '6,7,8');
+        ga.addAggregate('COUNT');
+        ga.query();
+        if (ga.next()) return parseInt(ga.getAggregate('COUNT')) || 0;
+        return 0;
+    },
+
+    _countAllOpenIncidents: function(serviceId) {
+        var ga = new GlideAggregate('incident');
+        ga.addQuery('x_460303_campusc_0_campus_svc', serviceId);
+        ga.addQuery('state', 'NOT IN', '6,7,8');
+        ga.addAggregate('COUNT');
+        ga.query();
+        if (ga.next()) return parseInt(ga.getAggregate('COUNT')) || 0;
+        return 0;
+    },
+
+    _determineStatus: function(p1Count, p2Count) {
+        if (p1Count >= this.OUTAGE_P1_COUNT) return 'outage';
+        if (p1Count >= 1 || p2Count >= this.DEGRADED_HIGH_COUNT) return 'degraded';
+        return 'operational';
+    },
+
+    type: 'CampusPulseAggregator'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-01 08:56:17</sys_created_on>
+        <sys_id>c4a942f0d9f54b159b4f8b667039819d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>CampusPulseAggregator</sys_name>
+        <sys_package display_value="CampusCare" source="x_460303_campusc_0">f7d9f507933c5f1048e07a5efaba10a7</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="CampusCare">f7d9f507933c5f1048e07a5efaba10a7</sys_scope>
+        <sys_update_name>sys_script_include_c4a942f0d9f54b159b4f8b667039819d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-01 08:56:17</sys_updated_on>
+    </sys_script_include>
+</record_update>

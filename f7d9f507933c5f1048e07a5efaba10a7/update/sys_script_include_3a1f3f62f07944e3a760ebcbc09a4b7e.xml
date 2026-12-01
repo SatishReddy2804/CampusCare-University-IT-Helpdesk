@@ -223,6 +223,27 @@ DuplicateDetector.prototype = {
             master.setValue('x_460303_campusc_0_dup_count', currentCount + 1);
             master.update();
         }
+
+        // Add the duplicate's caller to the master incident's watch list
+        var dupInc = new GlideRecord('incident');
+        if (dupInc.get(duplicateIncidentId)) {
+            var callerId = dupInc.getValue('caller_id');
+            if (callerId) {
+                var masterRec = new GlideRecord('incident');
+                if (masterRec.get(masterIncidentId)) {
+                    var currentWatchList = masterRec.getValue('watch_list') || '';
+                    if (currentWatchList.indexOf(callerId) === -1) {
+                        if (currentWatchList) {
+                            masterRec.setValue('watch_list', currentWatchList + ',' + callerId);
+                        } else {
+                            masterRec.setValue('watch_list', callerId);
+                        }
+                        masterRec.autoSysFields(false);
+                        masterRec.update();
+                    }
+                }
+            }
+        }
     },
 
     type: 'DuplicateDetector'

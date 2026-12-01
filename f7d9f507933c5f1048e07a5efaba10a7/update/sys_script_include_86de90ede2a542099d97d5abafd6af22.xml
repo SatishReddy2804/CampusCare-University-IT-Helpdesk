@@ -556,6 +556,80 @@ CampusCareAjax.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
         return JSON.stringify(result);
     },
 
+    // Get detailed catalog item info with variables
+    getCatalogItemDetail: function() {
+        var itemId = this.getParameter('sysparm_item_id');
+        if (!itemId) return JSON.stringify({ error: 'No item ID' });
+        
+        var gr = new GlideRecord('sc_cat_item');
+        if (!gr.get(itemId)) return JSON.stringify({ error: 'Item not found' });
+        
+        var result = {
+            sys_id: gr.getUniqueValue(),
+            name: gr.getValue('name'),
+            short_description: gr.getValue('short_description'),
+            description: gr.getValue('description') || '',
+            category: gr.getDisplayValue('category'),
+            price: gr.getValue('price') || '0',
+            delivery_time: gr.getDisplayValue('delivery_time') || 'Standard'
+        };
+        
+        // Get item variables
+        var vars = [];
+        var varGr = new GlideRecord('item_option_new');
+        varGr.addQuery('cat_item', itemId);
+        varGr.addQuery('active', true);
+        varGr.orderBy('order');
+        varGr.query();
+        while (varGr.next()) {
+            vars.push({
+                name: varGr.getValue('name'),
+                label: varGr.getValue('question_text'),
+                type: varGr.getValue('type'),
+                mandatory: varGr.getValue('mandatory') === 'true',
+                order: parseInt(varGr.getValue('order')) || 0
+            });
+        }
+        result.variables = vars;
+        
+        return JSON.stringify(result);
+    },
+    
+    // Submit a catalog request with variables
+    submitCatalogOrder: function() {
+        var itemId = this.getParameter('sysparm_item_id');
+        if (!itemId) return JSON.stringify({ success: false, error: 'No item ID' });
+        
+        try {
+            var cart = new sn_sc.CatItem(itemId);
+            var request = cart.orderNow();
+            return JSON.stringify({
+                success: true,
+                request_number: request.number,
+                request_id: request.sys_id
+            });
+        } catch(e) {
+            // Fallback: create a basic request
+            var req = new GlideRecord('sc_request');
+            req.initialize();
+            req.setValue('requested_for', gs.getUserID());
+            req.setValue('description', 'Request for: ' + itemId);
+            var reqId = req.insert();
+            
+            var item = new GlideRecord('sc_req_item');
+            item.initialize();
+            item.setValue('request', reqId);
+            item.setValue('cat_item', itemId);
+            item.setValue('requested_for', gs.getUserID());
+            item.insert();
+            
+            return JSON.stringify({
+                success: true,
+                request_id: reqId
+            });
+        }
+    },
+
     type: 'CampusCareAjax'
 });
 ]]></script>

@@ -1,4 +1,3 @@
-# CampusCare-University-IT-Helpdesk
 # 🏫 CampusCare
 ### University IT Helpdesk Modernization & Student Tech Support
 

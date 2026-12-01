@@ -432,6 +432,130 @@ CampusCareAjax.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
         return JSON.stringify({ success: false, error: 'Failed to create incident' });
     },
 
+    // Get user's resolved incidents for feedback
+    getResolvedIncidents: function() {
+        var userId = gs.getUserID();
+        var result = [];
+        var gr = new GlideRecord('incident');
+        gr.addQuery('caller_id', userId);
+        gr.addQuery('state', 'IN', '6,7'); // resolved or closed
+        gr.orderByDesc('sys_updated_on');
+        gr.setLimit(20);
+        gr.query();
+        while (gr.next()) {
+            result.push({
+                sys_id: gr.getUniqueValue(),
+                number: gr.getValue('number'),
+                short_description: gr.getValue('short_description')
+            });
+        }
+        return JSON.stringify(result);
+    },
+
+    // Submit feedback
+    submitFeedback: function() {
+        var incidentId = this.getParameter('sysparm_incident');
+        var rating = parseInt(this.getParameter('sysparm_rating')) || 0;
+        var comments = this.getParameter('sysparm_comments') || '';
+        
+        if (!incidentId || rating < 1 || rating > 5) {
+            return JSON.stringify({ success: false, error: 'Invalid input' });
+        }
+        
+        // Check if feedback already exists for this incident
+        var existing = new GlideRecord('x_460303_campusc_0_feedback');
+        existing.addQuery('incident', incidentId);
+        existing.addQuery('user', gs.getUserID());
+        existing.setLimit(1);
+        existing.query();
+        if (existing.next()) {
+            return JSON.stringify({ success: false, error: 'You have already submitted feedback for this ticket' });
+        }
+        
+        var fb = new GlideRecord('x_460303_campusc_0_feedback');
+        fb.initialize();
+        fb.setValue('incident', incidentId);
+        fb.setValue('user', gs.getUserID());
+        fb.setValue('rating', rating);
+        fb.setValue('comments', comments);
+        var id = fb.insert();
+        return JSON.stringify({ success: !!id });
+    },
+
+    // Get feedback statistics
+    getFeedbackStats: function() {
+        var result = {
+            totalReviews: 0,
+            avgRating: 0,
+            distribution: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 }
+        };
+        
+        // Count by rating
+        var agg = new GlideAggregate('x_460303_campusc_0_feedback');
+        agg.addAggregate('COUNT');
+        agg.groupBy('rating');
+        agg.query();
+        var total = 0;
+        var sum = 0;
+        while (agg.next()) {
+            var r = parseInt(agg.getValue('rating'));
+            var c = parseInt(agg.getAggregate('COUNT'));
+            if (r >= 1 && r <= 5) {
+                result.distribution[r] = c;
+                total += c;
+                sum += r * c;
+            }
+        }
+        result.totalReviews = total;
+        result.avgRating = total > 0 ? Math.round((sum / total) * 10) / 10 : 0;
+        
+        return JSON.stringify(result);
+    },
+
+    // Get duplicate info for an incident
+    getDuplicateInfo: function() {
+        var incidentId = this.getParameter('sysparm_incident');
+        var result = { isDuplicate: false, isMaster: false, links: [] };
+        
+        if (!incidentId) return JSON.stringify(result);
+        
+        // Check if this is a duplicate
+        var inc = new GlideRecord('incident');
+        if (inc.get(incidentId)) {
+            var dupOf = inc.getValue('x_460303_campusc_0_duplicate_of');
+            if (dupOf) {
+                result.isDuplicate = true;
+                var master = new GlideRecord('incident');
+                if (master.get(dupOf)) {
+                    result.masterNumber = master.getValue('number');
+                    result.masterDescription = master.getValue('short_description');
+                    result.masterSysId = master.getUniqueValue();
+                }
+            }
+            result.isMaster = inc.getValue('x_460303_campusc_0_is_master') == '1';
+            result.dupCount = parseInt(inc.getValue('x_460303_campusc_0_dup_count')) || 0;
+            result.riskLevel = inc.getValue('x_460303_campusc_0_risk_level') || '';
+            result.riskScore = parseInt(inc.getValue('x_460303_campusc_0_risk_score')) || 0;
+            result.riskReason = inc.getValue('x_460303_campusc_0_risk_reason') || '';
+        }
+        
+        // Get duplicate links
+        var link = new GlideRecord('x_460303_campusc_0_dup_link');
+        link.addQuery('master_incident', incidentId)
+            .addOrCondition('duplicate_incident', incidentId);
+        link.query();
+        while (link.next()) {
+            result.links.push({
+                score: parseInt(link.getValue('similarity_score')),
+                details: link.getValue('match_details'),
+                masterNumber: link.getDisplayValue('master_incident'),
+                dupNumber: link.getDisplayValue('duplicate_incident')
+            });
+        }
+        
+        return JSON.stringify(result);
+    },
+
     type: 'CampusCareAjax'
 });
 ]]></script>

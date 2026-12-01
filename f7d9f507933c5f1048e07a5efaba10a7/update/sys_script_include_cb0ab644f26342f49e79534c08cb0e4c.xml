@@ -159,7 +159,7 @@ SLARiskCalculator.prototype = {
             gr.setValue('x_460303_campusc_0_risk_level', result.level);
             gr.setValue('x_460303_campusc_0_risk_reason', result.reason);
             gr.setValue('x_460303_campusc_0_last_risk_eval', new GlideDateTime().getDisplayValue());
-            gr.setWorkflow(false); // Don't trigger business rules
+            gr.autoSysFields(false);
             gr.update();
             
             evaluated++;

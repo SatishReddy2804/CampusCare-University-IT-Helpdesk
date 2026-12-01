@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_user_role">
+    <sys_user_role action="INSERT_OR_UPDATE">
+        <assignable_by/>
+        <can_delegate>true</can_delegate>
+        <description>CampusCare IT manager - can view analytics, SLA risks, agent workload, and manage escalations</description>
+        <elevated_privilege>false</elevated_privilege>
+        <federated_id/>
+        <grantable>true</grantable>
+        <includes_roles/>
+        <name>x_460303_campusc_0.manager</name>
+        <scoped_admin>false</scoped_admin>
+        <suffix>manager</suffix>
+        <sys_class_name>sys_user_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-01 08:50:54</sys_created_on>
+        <sys_id>5e07356d16ff45158b689ff8598df5e0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_460303_campusc_0.manager</sys_name>
+        <sys_package display_value="CampusCare" source="x_460303_campusc_0">f7d9f507933c5f1048e07a5efaba10a7</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="CampusCare">f7d9f507933c5f1048e07a5efaba10a7</sys_scope>
+        <sys_update_name>sys_user_role_5e07356d16ff45158b689ff8598df5e0</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-01 08:50:54</sys_updated_on>
+    </sys_user_role>
+</record_update>

@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="SLA Risk Configuration" section_id="f4f7b18bfe8e414493ababa2035c61bf" sys_domain="global" table="x_460303_campusc_0_risk_cfg" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.begin_split</element>
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>aa85e191a32e4c6f86b1021d4202967d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="SLA Risk Configuration" display_value="SLA Risk Configuration" name="x_460303_campusc_0_risk_cfg" sys_domain="global" view="Default view">f4f7b18bfe8e414493ababa2035c61bf</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type>.begin_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>name</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>e8542e9c34fc4cd0bccce28fe4bae704</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="SLA Risk Configuration" display_value="SLA Risk Configuration" name="x_460303_campusc_0_risk_cfg" sys_domain="global" view="Default view">f4f7b18bfe8e414493ababa2035c61bf</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>sla_weight</element>
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>0c29c46a0f924455b43568ffca4437f8</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="SLA Risk Configuration" display_value="SLA Risk Configuration" name="x_460303_campusc_0_risk_cfg" sys_domain="global" view="Default view">f4f7b18bfe8e414493ababa2035c61bf</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>priority_weight</element>
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>868cd01a1b5e4d51804b082f20cb1ff2</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="SLA Risk Configuration" display_value="SLA Risk Configuration" name="x_460303_campusc_0_risk_cfg" sys_domain="global" view="Default view">f4f7b18bfe8e414493ababa2035c61bf</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>workload_weight</element>
+            <position>4</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>80e484daa48546e08c434d9f41232fc7</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="SLA Risk Configuration" display_value="SLA Risk Configuration" name="x_460303_campusc_0_risk_cfg" sys_domain="global" view="Default view">f4f7b18bfe8e414493ababa2035c61bf</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>active</element>
+            <position>5</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>896a7114f9624f5bbc310028a27f22f9</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="SLA Risk Configuration" display_value="SLA Risk Configuration" name="x_460303_campusc_0_risk_cfg" sys_domain="global" view="Default view">f4f7b18bfe8e414493ababa2035c61bf</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>6</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>20139f31849244b3a7fd29ed97d455fc</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="SLA Risk Configuration" display_value="SLA Risk Configuration" name="x_460303_campusc_0_risk_cfg" sys_domain="global" view="Default view">f4f7b18bfe8e414493ababa2035c61bf</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>low_max</element>
+            <position>7</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>8a1490827aa1413da8cf33836a1b17c8</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="SLA Risk Configuration" display_value="SLA Risk Configuration" name="x_460303_campusc_0_risk_cfg" sys_domain="global" view="Default view">f4f7b18bfe8e414493ababa2035c61bf</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>medium_max</element>
+            <position>8</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>433942331bc745f4b9536fc44f5e9dc3</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="SLA Risk Configuration" display_value="SLA Risk Configuration" name="x_460303_campusc_0_risk_cfg" sys_domain="global" view="Default view">f4f7b18bfe8e414493ababa2035c61bf</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>high_max</element>
+            <position>9</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>5c1805d2806f43468ab1697a086c1d02</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="SLA Risk Configuration" display_value="SLA Risk Configuration" name="x_460303_campusc_0_risk_cfg" sys_domain="global" view="Default view">f4f7b18bfe8e414493ababa2035c61bf</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>eval_interval</element>
+            <position>10</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>1036b296e9a54f1db0278bd215564e10</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="SLA Risk Configuration" display_value="SLA Risk Configuration" name="x_460303_campusc_0_risk_cfg" sys_domain="global" view="Default view">f4f7b18bfe8e414493ababa2035c61bf</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>11</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_id>1f94e8dcd573428497166ec2c1c50e77</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="SLA Risk Configuration" display_value="SLA Risk Configuration" name="x_460303_campusc_0_risk_cfg" sys_domain="global" view="Default view">f4f7b18bfe8e414493ababa2035c61bf</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption>SLA Risk Configuration</caption>
+            <header>false</header>
+            <name>x_460303_campusc_0_risk_cfg</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:53</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>f4f7b18bfe8e414493ababa2035c61bf</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_460303_campusc_0_risk_cfg</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="CampusCare" source="x_460303_campusc_0">f7d9f507933c5f1048e07a5efaba10a7</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="CampusCare">f7d9f507933c5f1048e07a5efaba10a7</sys_scope>
+            <sys_update_name>sys_ui_section_f4f7b18bfe8e414493ababa2035c61bf</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:53</sys_updated_on>
+            <sys_user/>
+            <title>false</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>

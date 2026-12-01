@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="low_max" label="Low Risk Max" language="en" table="x_460303_campusc_0_risk_cfg">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>low_max</element>
+            <help/>
+            <hint/>
+            <label>Low Risk Max</label>
+            <language>en</language>
+            <name>x_460303_campusc_0_risk_cfg</name>
+            <plural>Low Risk Maxes</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:50:39</sys_created_on>
+            <sys_id>8ce31df2bf6f4877b85e22e3c9b04ea0</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Low Risk Max</sys_name>
+            <sys_package display_value="CampusCare" source="x_460303_campusc_0">f7d9f507933c5f1048e07a5efaba10a7</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="CampusCare">f7d9f507933c5f1048e07a5efaba10a7</sys_scope>
+            <sys_update_name>sys_documentation_x_460303_campusc_0_risk_cfg_low_max_en</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:50:39</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

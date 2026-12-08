@@ -1,0 +1,323 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  STUDENT
+  AGENT
+  MANAGER
+  ADMIN
+}
+
+enum ServiceStatus {
+  OPERATIONAL
+  DEGRADED
+  OUTAGE
+  UNKNOWN
+}
+
+enum IncidentState {
+  NEW
+  IN_PROGRESS
+  ON_HOLD
+  RESOLVED
+  CLOSED
+  CANCELLED
+}
+
+enum RiskLevel {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum ProblemState {
+  NEW
+  ASSESS
+  ROOT_CAUSE_ANALYSIS
+  FIX_IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+enum RequestState {
+  SUBMITTED
+  IN_PROGRESS
+  FULFILLED
+  CANCELLED
+}
+
+model User {
+  id               String   @id @default(cuid())
+  email            String   @unique
+  passwordHash     String
+  name             String
+  role             Role     @default(STUDENT)
+  department       String?
+  title            String?
+  active           Boolean  @default(true)
+  themePreference  String   @default("system")
+  accentPreference String   @default("indigo")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  reportedIncidents Incident[]        @relation("CallerIncidents")
+  assignedIncidents Incident[]        @relation("AssignedIncidents")
+  comments          IncidentComment[]
+  assignedProblems  Problem[]         @relation("AssignedProblems")
+  knowledgeArticles KnowledgeArticle[]
+  serviceRequests   ServiceRequest[]
+  feedbacks         Feedback[]
+  notifications     Notification[]
+  auditLogs         AuditLog[]
+
+  @@index([role])
+  @@index([email])
+}
+
+model CampusService {
+  id            String        @id @default(cuid())
+  number        String        @unique
+  name          String        @unique
+  slug          String        @unique
+  status        ServiceStatus @default(OPERATIONAL)
+  description   String
+  icon          String        @default("server")
+  incidentCount Int           @default(0)
+  order         Int           @default(0)
+  lastUpdated   DateTime      @default(now())
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  incidents Incident[]
+
+  @@index([order])
+  @@index([status])
+}
+
+model Incident {
+  id               String        @id @default(cuid())
+  number           String        @unique
+  shortDescription String
+  description      String
+  category         String
+  subcategory      String?
+  location         String?
+  impact           Int           @default(3)
+  urgency          Int           @default(3)
+  priority         Int           @default(3)
+  state            IncidentState @default(NEW)
+  assignmentGroup  String?
+  isMaster         Boolean       @default(false)
+  dupCount         Int           @default(0)
+  riskScore        Int?
+  riskLevel        RiskLevel?
+  riskReason       String?
+  lastRiskEval     DateTime?
+  slaTargetMinutes Int           @default(240)
+  slaStartedAt     DateTime      @default(now())
+  resolvedAt       DateTime?
+  resolutionNotes  String?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  callerId        String
+  caller          User           @relation("CallerIncidents", fields: [callerId], references: [id])
+  assignedToId    String?
+  assignedTo      User?          @relation("AssignedIncidents", fields: [assignedToId], references: [id])
+  campusServiceId String?
+  campusService   CampusService? @relation(fields: [campusServiceId], references: [id])
+  problemId       String?
+  problem         Problem?       @relation(fields: [problemId], references: [id])
+  duplicateOfId   String?
+  duplicateOf     Incident?      @relation("DuplicateHierarchy", fields: [duplicateOfId], references: [id])
+  childDuplicates Incident[]     @relation("DuplicateHierarchy")
+
+  comments        IncidentComment[]
+  masterLinks     DuplicateIncidentLink[] @relation("MasterLinks")
+  duplicateLinks  DuplicateIncidentLink[] @relation("DuplicateLinks")
+  feedbacks       Feedback[]
+
+  @@index([callerId])
+  @@index([assignedToId])
+  @@index([state])
+  @@index([priority])
+  @@index([campusServiceId])
+  @@index([riskLevel])
+  @@index([createdAt])
+}
+
+model IncidentComment {
+  id         String   @id @default(cuid())
+  content    String
+  isWorkNote Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  incidentId String
+  incident   Incident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+  authorId   String
+  author     User     @relation(fields: [authorId], references: [id])
+
+  @@index([incidentId, isWorkNote])
+}
+
+model DuplicateIncidentLink {
+  id                  String   @id @default(cuid())
+  number              String   @unique
+  similarityScore     Int
+  categoryMatch       Boolean  @default(false)
+  locationMatch       Boolean  @default(false)
+  keywordScore        Int      @default(0)
+  matchDetails        String
+  createdAt           DateTime @default(now())
+
+  masterIncidentId    String
+  masterIncident      Incident @relation("MasterLinks", fields: [masterIncidentId], references: [id], onDelete: Cascade)
+  duplicateIncidentId String
+  duplicateIncident   Incident @relation("DuplicateLinks", fields: [duplicateIncidentId], references: [id], onDelete: Cascade)
+
+  @@unique([masterIncidentId, duplicateIncidentId])
+  @@index([masterIncidentId])
+  @@index([duplicateIncidentId])
+}
+
+model SlaRiskConfig {
+  id                  String   @id @default(cuid())
+  name                String   @unique
+  active              Boolean  @default(true)
+  slaWeight           Float    @default(0.5)
+  priorityWeight      Float    @default(0.25)
+  workloadWeight      Float    @default(0.25)
+  lowMax              Int      @default(39)
+  mediumMax           Int      @default(69)
+  highMax             Int      @default(84)
+  duplicateThreshold  Int      @default(70)
+  evalIntervalMinutes Int      @default(15)
+  updatedAt           DateTime @updatedAt
+}
+
+model Problem {
+  id               String       @id @default(cuid())
+  number           String       @unique
+  shortDescription String
+  description      String
+  state            ProblemState @default(NEW)
+  priority         Int          @default(2)
+  rootCause        String?
+  workaround       String?
+  resolutionNotes  String?
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  assignedToId String?
+  assignedTo   User?      @relation("AssignedProblems", fields: [assignedToId], references: [id])
+  incidents    Incident[]
+
+  @@index([state])
+}
+
+model KnowledgeArticle {
+  id           String   @id @default(cuid())
+  number       String   @unique
+  title        String
+  summary      String
+  content      String
+  category     String
+  published    Boolean  @default(true)
+  featured     Boolean  @default(false)
+  viewCount    Int      @default(0)
+  helpfulCount Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  authorId String
+  author   User   @relation(fields: [authorId], references: [id])
+
+  @@index([category, published])
+}
+
+model ServiceCatalogItem {
+  id               String   @id @default(cuid())
+  name             String   @unique
+  category         String
+  shortDescription String
+  description      String
+  icon             String   @default("box")
+  active           Boolean  @default(true)
+  order            Int      @default(0)
+  variablesSchema  Json     @default("[]")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  requests ServiceRequest[]
+
+  @@index([category, active])
+}
+
+model ServiceRequest {
+  id            String       @id @default(cuid())
+  number        String       @unique
+  state         RequestState @default(SUBMITTED)
+  variablesData Json         @default("{}")
+  notes         String?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  catalogItemId  String
+  catalogItem    ServiceCatalogItem @relation(fields: [catalogItemId], references: [id])
+  requestedForId String
+  requestedFor   User               @relation(fields: [requestedForId], references: [id])
+
+  @@index([requestedForId])
+}
+
+model Feedback {
+  id          String   @id @default(cuid())
+  number      String   @unique
+  rating      Int
+  comments    String?
+  submittedOn DateTime @default(now())
+
+  incidentId String
+  incident   Incident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+  userId     String
+  user       User     @relation(fields: [userId], references: [id])
+
+  @@unique([incidentId, userId])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  title     String
+  message   String
+  type      String   @default("info")
+  read      Boolean  @default(false)
+  linkUrl   String?
+  createdAt DateTime @default(now())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, read])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  action     String
+  entityType String
+  entityId   String
+  details    Json     @default("{}")
+  createdAt  DateTime @default(now())
+
+  actorId String?
+  actor   User?   @relation(fields: [actorId], references: [id])
+
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}

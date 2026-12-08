@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cc-bg: #F7F8FC;
+  --cc-bg-secondary: #EEF1F8;
+  --cc-surface: #FFFFFF;
+  --cc-elevated: #FFFFFF;
+  --cc-text: #172033;
+  --cc-text-muted: #64748B;
+  --cc-border: #E5E7EB;
+  --cc-secondary: #0891B2;
+  --cc-shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --cc-shadow-elevated: 0 12px 32px -8px rgba(15, 23, 42, 0.12), 0 4px 12px -4px rgba(15, 23, 42, 0.06);
+
+  /* Default Accent: Campus Indigo */
+  --cc-primary: #4F46E5;
+  --cc-primary-hover: #4338CA;
+  --cc-primary-soft: rgba(79, 70, 229, 0.1);
+}
+
+[data-theme='dark'] {
+  --cc-bg: #0B1020;
+  --cc-bg-secondary: #111827;
+  --cc-surface: #151D2E;
+  --cc-elevated: #1D293D;
+  --cc-text: #F8FAFC;
+  --cc-text-muted: #A7B3C7;
+  --cc-border: #293548;
+  --cc-secondary: #22D3EE;
+  --cc-shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.03);
+  --cc-shadow-elevated: 0 18px 40px -10px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.06);
+
+  --cc-primary: #818CF8;
+  --cc-primary-hover: #6366F1;
+  --cc-primary-soft: rgba(129, 140, 248, 0.15);
+}
+
+/* Accent Themes — Light Mode */
+[data-accent='ocean'] {
+  --cc-primary: #0284C7;
+  --cc-primary-hover: #0369A1;
+  --cc-primary-soft: rgba(2, 132, 199, 0.1);
+}
+[data-accent='emerald'] {
+  --cc-primary: #059669;
+  --cc-primary-hover: #047857;
+  --cc-primary-soft: rgba(5, 150, 105, 0.1);
+}
+[data-accent='violet'] {
+  --cc-primary: #7C3AED;
+  --cc-primary-hover: #6D28D9;
+  --cc-primary-soft: rgba(124, 58, 237, 0.1);
+}
+[data-accent='rose'] {
+  --cc-primary: #E11D48;
+  --cc-primary-hover: #BE123C;
+  --cc-primary-soft: rgba(225, 29, 72, 0.1);
+}
+
+/* Accent Themes — Dark Mode */
+[data-theme='dark'][data-accent='ocean'] {
+  --cc-primary: #38BDF8;
+  --cc-primary-hover: #0EA5E9;
+  --cc-primary-soft: rgba(56, 189, 248, 0.15);
+}
+[data-theme='dark'][data-accent='emerald'] {
+  --cc-primary: #34D399;
+  --cc-primary-hover: #10B981;
+  --cc-primary-soft: rgba(52, 211, 153, 0.15);
+}
+[data-theme='dark'][data-accent='violet'] {
+  --cc-primary: #A78BFA;
+  --cc-primary-hover: #8B5CF6;
+  --cc-primary-soft: rgba(167, 139, 250, 0.15);
+}
+[data-theme='dark'][data-accent='rose'] {
+  --cc-primary: #FB7185;
+  --cc-primary-hover: #F43F5E;
+  --cc-primary-soft: rgba(251, 113, 133, 0.15);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+  html[data-theme='dark'] {
+    color-scheme: dark;
+  }
+  body {
+    background-color: var(--cc-bg);
+    color: var(--cc-text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  *:focus-visible {
+    outline: 2px solid var(--cc-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Purposeful Motion System */
+@keyframes ccFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ccScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.cc-page-enter {
+  animation: ccFadeUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cc-dialog-enter {
+  animation: ccScaleIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cc-card-hover {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.cc-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--cc-shadow-elevated);
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .cc-page-enter,
+  .cc-dialog-enter {
+    animation: none !important;
+  }
+  .cc-card-hover:hover {
+    transform: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+[data-reduced-motion='true'] .cc-page-enter,
+[data-reduced-motion='true'] .cc-dialog-enter {
+  animation: none !important;
+}
+[data-reduced-motion='true'] .cc-card-hover:hover {
+  transform: none !important;
+}
+[data-reduced-motion='true'] * {
+  transition-duration: 0.01ms !important;
+}

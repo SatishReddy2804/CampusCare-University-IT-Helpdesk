@@ -1,4 +1,5 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
 import { RiskLevel, ServiceStatus } from '@prisma/client';
 import {
   calculateDuplicateScore,
@@ -16,12 +17,12 @@ import {
 describe('DuplicateDetector Engine (30/30/40 Jaccard Model)', () => {
   it('removes stop words and normalizes tokens', () => {
     const tokens = tokenizeText('The Wi-Fi is not connecting in Block B Room 204!');
-    expect(tokens).toContain('wi');
-    expect(tokens).toContain('fi');
-    expect(tokens).toContain('connecting');
-    expect(tokens).toContain('block');
-    expect(tokens).not.toContain('the');
-    expect(tokens).not.toContain('is');
+    assert.ok(tokens.includes('wi'));
+    assert.ok(tokens.includes('fi'));
+    assert.ok(tokens.includes('connecting'));
+    assert.ok(tokens.includes('block'));
+    assert.ok(!tokens.includes('the'));
+    assert.ok(!tokens.includes('is'));
   });
 
   it('computes high similarity (>= 70) for matching category, location, and keywords', () => {
@@ -41,10 +42,10 @@ describe('DuplicateDetector Engine (30/30/40 Jaccard Model)', () => {
     };
 
     const score = calculateDuplicateScore(incA, incB);
-    expect(score.categoryScore).toBe(100);
-    expect(score.locationScore).toBe(100);
-    expect(score.keywordScore).toBeGreaterThanOrEqual(80);
-    expect(score.total).toBeGreaterThanOrEqual(DUPLICATE_THRESHOLD);
+    assert.equal(score.categoryScore, 100);
+    assert.equal(score.locationScore, 100);
+    assert.ok(score.keywordScore >= 80);
+    assert.ok(score.total >= DUPLICATE_THRESHOLD);
   });
 
   it('computes low similarity (< 70) for unrelated incidents', () => {
@@ -64,56 +65,55 @@ describe('DuplicateDetector Engine (30/30/40 Jaccard Model)', () => {
     };
 
     const score = calculateDuplicateScore(incA, incB);
-    expect(score.total).toBeLessThan(DUPLICATE_THRESHOLD);
-    expect(computeKeywordScore(incA.shortDescription, incB.shortDescription)).toBe(0);
+    assert.ok(score.total < DUPLICATE_THRESHOLD);
+    assert.equal(computeKeywordScore(incA.shortDescription, incB.shortDescription), 0);
   });
 });
 
 describe('CampusPulseAggregator Engine', () => {
   it('marks service as OUTAGE when 2 or more open P1 incidents exist', () => {
-    expect(determineServiceStatus(2, 0)).toBe(ServiceStatus.OUTAGE);
-    expect(determineServiceStatus(3, 1)).toBe(ServiceStatus.OUTAGE);
+    assert.equal(determineServiceStatus(2, 0), ServiceStatus.OUTAGE);
+    assert.equal(determineServiceStatus(3, 1), ServiceStatus.OUTAGE);
   });
 
   it('marks service as DEGRADED when 1 P1 or >=1 P2 incident exists', () => {
-    expect(determineServiceStatus(1, 0)).toBe(ServiceStatus.DEGRADED);
-    expect(determineServiceStatus(0, 1)).toBe(ServiceStatus.DEGRADED);
-    expect(determineServiceStatus(0, 4)).toBe(ServiceStatus.DEGRADED);
+    assert.equal(determineServiceStatus(1, 0), ServiceStatus.DEGRADED);
+    assert.equal(determineServiceStatus(0, 1), ServiceStatus.DEGRADED);
+    assert.equal(determineServiceStatus(0, 4), ServiceStatus.DEGRADED);
   });
 
   it('marks service as OPERATIONAL when 0 P1 and 0 P2 incidents exist', () => {
-    expect(determineServiceStatus(0, 0)).toBe(ServiceStatus.OPERATIONAL);
+    assert.equal(determineServiceStatus(0, 0), ServiceStatus.OPERATIONAL);
   });
 });
 
 describe('SLARiskCalculator Engine (50/25/25 Deterministic Model)', () => {
   it('normalizes agent workload consistently with ServiceNow SLARiskCalculator', () => {
-    expect(normalizeWorkloadScore(null)).toBe(50);
-    expect(normalizeWorkloadScore(0)).toBe(0);
-    expect(normalizeWorkloadScore(5)).toBe(25);
-    expect(normalizeWorkloadScore(10)).toBe(50);
-    expect(normalizeWorkloadScore(15)).toBe(75);
-    expect(normalizeWorkloadScore(25)).toBe(100);
+    assert.equal(normalizeWorkloadScore(null), 50);
+    assert.equal(normalizeWorkloadScore(0), 0);
+    assert.equal(normalizeWorkloadScore(5), 25);
+    assert.equal(normalizeWorkloadScore(10), 50);
+    assert.equal(normalizeWorkloadScore(15), 75);
+    assert.equal(normalizeWorkloadScore(25), 100);
   });
 
   it('classifies risk scores into Low (0-39), Medium (40-69), High (70-84), Critical (85-100)', () => {
-    expect(classifyRiskScore(0)).toBe(RiskLevel.LOW);
-    expect(classifyRiskScore(39)).toBe(RiskLevel.LOW);
-    expect(classifyRiskScore(40)).toBe(RiskLevel.MEDIUM);
-    expect(classifyRiskScore(69)).toBe(RiskLevel.MEDIUM);
-    expect(classifyRiskScore(70)).toBe(RiskLevel.HIGH);
-    expect(classifyRiskScore(84)).toBe(RiskLevel.HIGH);
-    expect(classifyRiskScore(85)).toBe(RiskLevel.CRITICAL);
-    expect(classifyRiskScore(100)).toBe(RiskLevel.CRITICAL);
+    assert.equal(classifyRiskScore(0), RiskLevel.LOW);
+    assert.equal(classifyRiskScore(39), RiskLevel.LOW);
+    assert.equal(classifyRiskScore(40), RiskLevel.MEDIUM);
+    assert.equal(classifyRiskScore(69), RiskLevel.MEDIUM);
+    assert.equal(classifyRiskScore(70), RiskLevel.HIGH);
+    assert.equal(classifyRiskScore(84), RiskLevel.HIGH);
+    assert.equal(classifyRiskScore(85), RiskLevel.CRITICAL);
+    assert.equal(classifyRiskScore(100), RiskLevel.CRITICAL);
   });
 
   it('computes exact weighted risk score (50% SLA, 25% Priority, 25% Workload)', () => {
-    // 90% SLA elapsed * 0.5 = 45; P1 (100) * 0.25 = 25; 15 open tickets (75) * 0.25 = 18.75 -> 89 CRITICAL
     const result = calculateRiskScore(90, 1, 15);
-    expect(result.score).toBe(89);
-    expect(result.level).toBe(RiskLevel.CRITICAL);
-    expect(result.components.slaElapsed).toBe(90);
-    expect(result.components.priorityScore).toBe(100);
-    expect(result.components.workloadScore).toBe(75);
+    assert.equal(result.score, 89);
+    assert.equal(result.level, RiskLevel.CRITICAL);
+    assert.equal(result.components.slaElapsed, 90);
+    assert.equal(result.components.priorityScore, 100);
+    assert.equal(result.components.workloadScore, 75);
   });
 });

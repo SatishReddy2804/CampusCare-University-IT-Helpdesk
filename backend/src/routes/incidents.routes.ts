@@ -228,7 +228,7 @@ router.get('/:id', async (req, res, next) => {
     const isStudent = req.user!.role === Role.STUDENT;
 
     const incident = await prisma.incident.findUnique({
-      where: { id: req.params.id },
+      where: { id: String(req.params.id) },
       include: {
         caller: { select: { id: true, name: true, email: true, department: true, title: true } },
         assignedTo: { select: { id: true, name: true, email: true, title: true } },
@@ -282,7 +282,7 @@ router.patch(
   validateBody(updateIncidentSchema),
   async (req, res, next) => {
     try {
-      const existing = await prisma.incident.findUnique({ where: { id: req.params.id } });
+      const existing = await prisma.incident.findUnique({ where: { id: String(req.params.id) } });
       if (!existing) return sendError(res, 'Incident not found', 404);
 
       const data: Prisma.IncidentUpdateInput = { ...req.body };
@@ -291,7 +291,7 @@ router.patch(
       }
 
       const updated = await prisma.incident.update({
-        where: { id: req.params.id },
+        where: { id: String(req.params.id) },
         data,
         include: {
           caller: { select: { id: true, name: true, email: true } },
@@ -314,7 +314,7 @@ router.patch(
 
 router.post('/:id/comments', validateBody(commentSchema), async (req, res, next) => {
   try {
-    const incident = await prisma.incident.findUnique({ where: { id: req.params.id } });
+    const incident = await prisma.incident.findUnique({ where: { id: String(req.params.id) } });
     if (!incident) return sendError(res, 'Incident not found', 404);
 
     if (req.user!.role === Role.STUDENT && incident.callerId !== req.user!.id) {
@@ -355,7 +355,7 @@ router.post(
   validateBody(commentSchema),
   async (req, res, next) => {
     try {
-      const incident = await prisma.incident.findUnique({ where: { id: req.params.id } });
+      const incident = await prisma.incident.findUnique({ where: { id: String(req.params.id) } });
       if (!incident) return sendError(res, 'Incident not found', 404);
 
       const note = await prisma.incidentComment.create({
@@ -381,7 +381,7 @@ router.post(
   validateBody(assignSchema),
   async (req, res, next) => {
     try {
-      const incident = await prisma.incident.findUnique({ where: { id: req.params.id } });
+      const incident = await prisma.incident.findUnique({ where: { id: String(req.params.id) } });
       if (!incident) return sendError(res, 'Incident not found', 404);
 
       const updated = await prisma.incident.update({
@@ -423,7 +423,7 @@ router.post(
   validateBody(resolveSchema),
   async (req, res, next) => {
     try {
-      const incident = await prisma.incident.findUnique({ where: { id: req.params.id } });
+      const incident = await prisma.incident.findUnique({ where: { id: String(req.params.id) } });
       if (!incident) return sendError(res, 'Incident not found', 404);
 
       const updated = await prisma.incident.update({

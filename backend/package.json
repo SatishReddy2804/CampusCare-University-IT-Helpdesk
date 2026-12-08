@@ -11,7 +11,7 @@
     "prisma:migrate": "prisma migrate deploy",
     "prisma:seed": "tsx prisma/seed.ts",
     "job:evaluate": "tsx src/jobs/scheduledEvaluation.ts",
-    "test": "vitest run",
+    "test": "tsx --test tests/*.test.ts",
     "lint": "tsc --noEmit"
   },
   "dependencies": {

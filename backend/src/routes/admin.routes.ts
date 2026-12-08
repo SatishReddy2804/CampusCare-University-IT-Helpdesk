@@ -67,7 +67,7 @@ router.patch(
   async (req, res, next) => {
     try {
       const user = await prisma.user.update({
-        where: { id: req.params.id },
+        where: { id: String(req.params.id) },
         data: req.body,
         select: { id: true, email: true, name: true, role: true, active: true },
       });

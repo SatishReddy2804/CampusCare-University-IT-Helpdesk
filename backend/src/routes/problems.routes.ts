@@ -85,7 +85,7 @@ router.post('/', validateBody(createProblemSchema), async (req, res, next) => {
 router.patch('/:id', validateBody(updateProblemSchema), async (req, res, next) => {
   try {
     const problem = await prisma.problem.update({
-      where: { id: req.params.id },
+      where: { id: String(req.params.id) },
       data: req.body,
     });
     return sendSuccess(res, problem, 'Problem updated');

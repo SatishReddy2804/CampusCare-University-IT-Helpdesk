@@ -68,7 +68,7 @@ router.get('/incident/:id', requireRoles(Role.AGENT, Role.MANAGER, Role.ADMIN), 
   try {
     const links = await prisma.duplicateIncidentLink.findMany({
       where: {
-        OR: [{ masterIncidentId: req.params.id }, { duplicateIncidentId: req.params.id }],
+        OR: [{ masterIncidentId: String(req.params.id) }, { duplicateIncidentId: String(req.params.id) }],
       },
       include: {
         masterIncident: { select: { id: true, number: true, shortDescription: true, state: true } },
